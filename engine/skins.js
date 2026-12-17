@@ -1042,6 +1042,34 @@ window.__AGY_LAZY_SKINS__ = function() {
     w.raf = requestAnimationFrame(pumpWall);
   };
 
+  let svgEl = null;
+  const stopSvgWall = () => {
+    if (svgEl) { svgEl.remove(); svgEl = null; }
+    const stale = document.getElementById('agy-svg-backdrop');
+    if (stale) stale.remove();
+  };
+
+  const startSvgWall = (shell, url, sceneId) => {
+    if (!shell || !url) {
+      stopSvgWall();
+      return;
+    }
+    if (svgEl && svgEl.parentElement === shell && svgEl.dataset.src === url) {
+      return;
+    }
+    stopSvgWall();
+    const img = document.createElement('img');
+    img.id = 'agy-svg-backdrop';
+    img.alt = '';
+    img.draggable = false;
+    img.dataset.scene = sceneId || '';
+    img.dataset.src = url;
+    img.src = url;
+    img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;user-select:none;';
+    shell.insertBefore(img, shell.firstChild);
+    svgEl = img;
+  };
+
   function bands(a, sky) {
     const w = (k) => `rgba(255,255,255,${+(a * k).toFixed(3)})`;
     return `linear-gradient(90deg,${w(0)} 16%,${w(1)} 25%,${w(0)} 35%,${w(0)} 66%,${w(0.7)} 77%,${w(0)} 88%),${sky}`;
@@ -1070,7 +1098,23 @@ window.__AGY_LAZY_SKINS__ = function() {
   function buildSkinCss(skin, skinKey, opts) {
     const isLight = Boolean(opts.isLight);
     const th = opts.theme || {};
-    const p = SKIN_PALETTES[skinKey] || SKIN_PALETTES['ascii-neon-rain'];
+    const isSvg = skin === 'svg';
+    const p = isSvg
+      ? {
+          halo: th.haloColor || (isLight ? '#ffffff' : '#0b1020'),
+          skyBg: '',
+          sidebarBg: th.sidebarBg || (isLight ? 'rgba(255,255,255,.74)' : 'rgba(12,18,32,.64)'),
+          hover: th.sidebarHoverBg || (isLight ? 'rgba(15,23,42,.08)' : 'rgba(255,255,255,.12)'),
+          aiBg: th.aiCardBg || (isLight ? 'rgba(255,255,255,.80)' : 'rgba(12,18,32,.68)'),
+          aiBd: th.aiCardBorder || th.borderColor || (isLight ? 'rgba(15,23,42,.14)' : 'rgba(255,255,255,.16)'),
+          hdrBg: th.headerBg || (isLight ? 'rgba(255,255,255,.74)' : 'rgba(12,18,32,.64)'),
+          btnBg: th.btnBg || (isLight ? 'rgba(241,245,249,.90)' : 'rgba(20,28,46,.76)'),
+          compBg: th.inputGlassBg || (isLight ? 'rgba(255,255,255,.86)' : 'rgba(12,18,32,.76)'),
+          pillBg: th.pillBg || (isLight ? 'rgba(241,245,249,.92)' : 'rgba(18,26,44,.82)'),
+          pillTxt: th.pillTextColor || (isLight ? '#1e293b' : '#f8fafc'),
+          modalBg: th.modalBg || (isLight ? 'linear-gradient(160deg,rgba(24,28,38,.95),rgba(14,18,26,.97))' : 'rgba(10,14,24,.96)')
+        }
+      : (SKIN_PALETTES[skinKey] || SKIN_PALETTES['ascii-neon-rain']);
     const ink = th.uiTextColor || (isLight ? '#2e2318' : '#f8fafc');
     const muted = th.uiMutedColor || (isLight ? '#6b5642' : '#94a3b8');
     const border = th.borderColor || 'rgba(255,255,255,.16)';
@@ -1128,6 +1172,11 @@ window.__AGY_LAZY_SKINS__ = function() {
       .agy-shell[data-agy-skin="sunset-cloud"] .surface-composer{box-shadow:0 8px 28px rgba(255,138,107,.22),0 10px 30px rgba(0,0,0,.44)!important;}
       @media(prefers-reduced-motion:reduce){${nh} .agy-shell[data-agy-skin="sunset-cloud"]::after{animation:none!important;}}
       `;
+    } else if (isSvg) {
+      overlayCss = `
+      ${th.svgTintOverlay ? `${nh} .agy-shell[data-agy-skin="${skinKey}"]::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:${th.svgTintOverlay};}` : ''}
+      body[data-has-browser-hole="true"] .agy-shell[data-agy-skin="${skinKey}"]::after{display:none!important;}
+      `;
     }
 
     const skyRule = p.skyBg
@@ -1165,7 +1214,8 @@ window.__AGY_LAZY_SKINS__ = function() {
       .agy-shell[data-agy-skin]{position:relative!important;overflow:hidden!important;}
       ${skyRule}
       .agy-shell[data-agy-skin]>::before{opacity:0!important;}
-      #agy-ascii-canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important;pointer-events:none!important;}
+      #agy-ascii-canvas,#agy-svg-backdrop{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important;pointer-events:none!important;}
+      #agy-svg-backdrop{object-fit:cover!important;user-select:none!important;}
       ${overlayCss}
       .agy-shell[data-agy-skin] [data-testid="sidebar-split"]>div:first-child{padding:0!important;background:transparent!important;border-right:none!important;}
       .agy-shell[data-agy-skin] [data-testid="sidebar-split"]>div:first-child>div{padding:4px 4px 8px 6px!important;box-sizing:border-box!important;}
@@ -1222,6 +1272,7 @@ window.__AGY_LAZY_SKINS__ = function() {
 
   function destroy() {
     stopWall();
+    stopSvgWall();
     if (ac) { try { ac.abort(); } catch (e) {} ac = null; }
     if (styleEl) { styleEl.remove(); styleEl = null; }
     if (activeShell) {
@@ -1238,7 +1289,10 @@ window.__AGY_LAZY_SKINS__ = function() {
     }
     activeShell = shell;
     bindEvents(shell);
-    const skinKey = opts.skin === 'ascii' ? `ascii-${opts.asciiScene || 'neon-rain'}` : opts.skin;
+    const svgId = opts.svgScene ? String(opts.svgScene).replace(/^.*\//, '').replace(/\.svg$/i, '') : 'scene';
+    const skinKey = opts.skin === 'ascii'
+      ? `ascii-${opts.asciiScene || 'neon-rain'}`
+      : (opts.skin === 'svg' ? `svg-${svgId}` : opts.skin);
     shell.dataset.agySkin = skinKey;
     if (!styleEl || !document.head.contains(styleEl)) {
       styleEl = document.getElementById('agy-theme-skin-style');
@@ -1249,7 +1303,13 @@ window.__AGY_LAZY_SKINS__ = function() {
       }
     }
     styleEl.textContent = buildSkinCss(opts.skin, skinKey, opts);
-    startWall(shell, opts.skin === 'ascii' ? (opts.asciiScene || 'neon-rain') : '');
+    if (opts.skin === 'svg') {
+      stopWall();
+      startSvgWall(shell, opts.svgSceneUrl || '', svgId);
+    } else {
+      stopSvgWall();
+      startWall(shell, opts.skin === 'ascii' ? (opts.asciiScene || 'neon-rain') : '');
+    }
   }
 
   const ctrl = { sync, destroy };

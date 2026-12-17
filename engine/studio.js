@@ -241,11 +241,112 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
       id: 'midnight-minimal', cat: 'classic', name: 'Midnight Minimal', badge: 'Minimal',
       desc: 'Obsidian tối giản · Tắt sticker/3D',
       config: { themeName: 'Midnight Obsidian', bubbleName: 'Midnight Obsidian', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 55, glassBlur: 4, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-halftone-dawn', cat: 'official', name: 'Halftone Dawn', badge: 'Riso Light',
+      desc: 'In Risograph bình minh · Chấm halftone thở',
+      config: { themeName: 'Halftone Dawn', bubbleName: 'Halftone Dawn', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 20, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-halftone-dusk', cat: 'official', name: 'Halftone Dusk', badge: 'Riso Dark',
+      desc: 'In Risograph hoàng hôn · Mặt trời than hồng',
+      config: { themeName: 'Halftone Dusk', bubbleName: 'Halftone Dusk', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-plotter-tide', cat: 'official', name: 'Plotter Tide', badge: 'Plotter Light',
+      desc: 'Nét bút vẽ thủy triều tự vẽ trên giấy ấm',
+      config: { themeName: 'Plotter Tide', bubbleName: 'Plotter Tide', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 20, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-plotter-tide-night', cat: 'official', name: 'Plotter Tide Night', badge: 'Plotter Dark',
+      desc: 'Biểu đồ thủy triều nét mực sáng trên giấy đêm',
+      config: { themeName: 'Plotter Tide Night', bubbleName: 'Plotter Tide Night', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-dither-dunes', cat: 'official', name: 'Dither Dunes', badge: '1-Bit Light',
+      desc: 'Đồi cát 1-bit trên giấy cát & mặt trời đất nung',
+      config: { themeName: 'Dither Dunes', bubbleName: 'Dither Dunes', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 20, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-dither-dunes-night', cat: 'official', name: 'Dither Dunes Night', badge: '1-Bit Dark',
+      desc: 'Đồi cát chấm sáng trong đêm & mặt trời đỏ',
+      config: { themeName: 'Dither Dunes Night', bubbleName: 'Dither Dunes Night', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-paper-garden', cat: 'official', name: 'Paper Garden', badge: 'Paper Light',
+      desc: 'Lá cắt giấy viền trang trắng & hoa san hô',
+      config: { themeName: 'Paper Garden', bubbleName: 'Paper Garden', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 20, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-paper-garden-kraft', cat: 'official', name: 'Paper Garden Kraft', badge: 'Paper Dark',
+      desc: 'Lá cắt giấy trên nền kraft tối & hoa san hô',
+      config: { themeName: 'Paper Garden Kraft', bubbleName: 'Paper Garden Kraft', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-honu-lagoon', cat: 'official', name: 'Honu Lagoon SVG', badge: 'SVG Light',
+      desc: 'Đầm san hô ASCII sáng · Rùa biển bơi quanh đảo',
+      config: { themeName: 'Honu Lagoon SVG', bubbleName: 'Honu Lagoon SVG', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 20, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-koi-mosaic', cat: 'official', name: 'Koi Mosaic', badge: 'Mosaic Light',
+      desc: 'Hồ cá Koi lát gạch · Lá sen & gợn sóng nhẹ',
+      config: { themeName: 'Koi Mosaic', bubbleName: 'Koi Mosaic', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 20, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-night-reef', cat: 'official', name: 'Night Reef', badge: 'SVG Dark',
+      desc: 'Rạn san hô đêm · Rùa & cá đuối phát quang',
+      config: { themeName: 'Night Reef', bubbleName: 'Night Reef', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-snow-pines', cat: 'official', name: 'Snow Pines', badge: 'SVG Dark',
+      desc: 'Rừng thông ASCII hoàng hôn · Tuyết rơi nhẹ',
+      config: { themeName: 'Snow Pines', bubbleName: 'Snow Pines', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-braille-stars', cat: 'official', name: 'Braille Stars', badge: 'Braille',
+      desc: 'Bầu trời sao vẽ từng chấm trên lưới Braille',
+      config: { themeName: 'Braille Stars', bubbleName: 'Braille Stars', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-block-clouds', cat: 'official', name: 'Block Clouds', badge: 'Teletext',
+      desc: 'Mây đêm khối vuông trên lưới Teletext trôi chậm',
+      config: { themeName: 'Block Clouds', bubbleName: 'Block Clouds', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-vector-range', cat: 'official', name: 'Vector Range', badge: 'Phosphor',
+      desc: 'Dãy núi phosphor & tia quét hổ phách vẽ lại',
+      config: { themeName: 'Vector Range', bubbleName: 'Vector Range', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-departure-board', cat: 'official', name: 'Departure Board', badge: 'Amber LED',
+      desc: 'Bảng giờ bay LED hổ phách lật chữ từng dòng',
+      config: { themeName: 'Departure Board', bubbleName: 'Departure Board', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-blueprint', cat: 'official', name: 'Blueprint', badge: 'Cyanotype',
+      desc: 'Bản vẽ kỹ thuật xanh · Sao chổi xoay quỹ đạo',
+      config: { themeName: 'Blueprint', bubbleName: 'Blueprint', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-deep-water', cat: 'official', name: 'Deep Water', badge: 'Ocean SVG',
+      desc: 'Tia nắng xuyên biển sâu & rùa biển lặng lẽ',
+      config: { themeName: 'Deep Water', bubbleName: 'Deep Water', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-aurora', cat: 'official', name: 'Aurora', badge: 'Aurora SVG',
+      desc: 'Cực quang Bắc Cực uốn lượn trên đỉnh núi tối',
+      config: { themeName: 'Aurora', bubbleName: 'Aurora', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'official-ember', cat: 'official', name: 'Ember', badge: 'Ember SVG',
+      desc: 'Ánh lửa ấm góc màn hình & tàn tro bay lên',
+      config: { themeName: 'Ember', bubbleName: 'Ember', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
     }
   ];
 
   const PACK_TABS = [
     { id: 'all', label: 'Tất cả' },
+    { id: 'official', label: 'Claude Official' },
     { id: 'glass', label: 'Liquid Glass' },
     { id: 'ascii', label: 'ASCII Live' },
     { id: 'atmo', label: 'Atmosphere' },
@@ -287,7 +388,7 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
               return `<button type="button" class="agy-pack-tab-btn" data-cat="${escapeHtml(tab.id)}" style="padding: 4px 11px; border-radius: 9999px; font-size: 11.5px; font-weight: ${isTab ? '600' : '500'}; cursor: pointer; border: 1px solid ${isTab ? 'rgba(186,230,253,0.65)' : 'rgba(255,255,255,0.16)'}; background: ${isTab ? 'rgba(186,230,253,0.18)' : 'rgba(255,255,255,0.05)'}; color: ${isTab ? '#ffffff' : '#cbd5e1'};">${escapeHtml(tab.label)} (${cnt})</button>`;
             }).join('')}
           </div>
-          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px;">
             ${visiblePacks.map((pack) => {
               const th = THEMES[pack.config.themeName] || {};
               const isSelected = isStylePackActive(pack, st);
@@ -296,11 +397,12 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
                 ? `linear-gradient(180deg, rgba(6,10,20,0.12), rgba(7,11,20,0.86)), url('${sanitizeCssUrl(wpThumb)}')`
                 : (th.pureBg || th.bg || 'linear-gradient(135deg, #0f172a, #1e293b)');
               const is3D = Boolean(pack.config.liquidGlass);
-              const badgeColor = is3D ? '#e0f2fe' : (pack.cat === 'ascii' ? '#a5f3fc' : '#f4f4f5');
-              const badgeBorder = is3D ? 'rgba(186,230,253,0.45)' : 'rgba(255,255,255,0.28)';
-              const badgeBg = is3D ? 'rgba(56,189,248,0.22)' : 'rgba(15,23,42,0.68)';
+              const isOff = pack.cat === 'official';
+              const badgeColor = is3D ? '#e0f2fe' : (isOff ? '#fde68a' : (pack.cat === 'ascii' ? '#a5f3fc' : '#f4f4f5'));
+              const badgeBorder = is3D ? 'rgba(186,230,253,0.45)' : (isOff ? 'rgba(251,191,36,0.48)' : 'rgba(255,255,255,0.28)');
+              const badgeBg = is3D ? 'rgba(56,189,248,0.22)' : (isOff ? 'rgba(180,83,9,0.42)' : 'rgba(15,23,42,0.68)');
               return `
-                <div class="agy-style-pack-card" data-pack-id="${escapeHtml(pack.id)}" style="border-radius: 14px; border: ${isSelected ? '1.5px solid rgba(186, 230, 253, 0.78)' : '1px solid rgba(255, 255, 255, 0.14)'}; background: ${isSelected ? 'rgba(186, 230, 253, 0.11)' : 'rgba(255, 255, 255, 0.04)'}; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: border-color 0.15s ease, background-color 0.15s ease;">
+                <div class="agy-style-pack-card" data-pack-id="${escapeHtml(pack.id)}" style="border-radius: 14px; border: ${isSelected ? '1.5px solid rgba(186, 230, 253, 0.78)' : '1px solid rgba(255, 255, 255, 0.14)'}; background: ${isSelected ? 'rgba(186, 230, 253, 0.11)' : 'rgba(255, 255, 255, 0.04)'}; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; content-visibility: auto; contain-intrinsic-size: auto 108px; transition: border-color 0.15s ease, background-color 0.15s ease;">
                   <div style="height: 52px; width: 100%; background-image: ${thumbBg}; background-size: cover; background-position: ${th.bgPosition || 'center'}; position: relative; padding: 7px 10px; display: flex; justify-content: space-between; align-items: flex-start;">
                     <span style="font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 9999px; background: ${badgeBg}; border: 1px solid ${badgeBorder}; color: ${badgeColor};">${escapeHtml(pack.badge)}</span>
                     <div class="agy-card-check-slot">${isSelected ? CHECK_SVG : ''}</div>
