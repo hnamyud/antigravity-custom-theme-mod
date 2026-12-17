@@ -4,7 +4,7 @@ Trình tùy biến giao diện nền động, màn hình khởi động và hi�
 
 ![Minh họa giao diện Antigravity Custom Theme](docs/demo.webp)
 
-> Mã nguồn này được phát triển và mở rộng dựa trên dự án mã nguồn mở [antigravity-custom-theme-skill](https://github.com/giakiet22102006/antigravity-custom-theme-skill) (giấy phép MIT). Toàn bộ 12 cảnh nền ASCII động (`Moonlit`, `Clawd`, `Cloud Drift`, `Honu Lagoon`, `Koi Pond`, `Jellyfish`, `Lantern Night`, `Fireflies`, `Neon Rain`, `Sakura Dusk`, `Snow Cabin`, `Star Voyage`) và 5 bộ theme không gian (`Terminal CRT`, `Sakura Blossom`, `Old Paper`, `Night Sea`, `Sunset Cloud`) lấy cảm hứng từ [claude-desktop-themes](https://github.com/0toshigami/claude-desktop-themes) (giấy phép MIT).
+> Bản fork này phát triển trực tiếp từ [furinamikuvn/antigravity-custom-theme-mod](https://github.com/furinamikuvn/antigravity-custom-theme-mod) (giấy phép MIT), kế thừa nền tảng [antigravity-custom-theme-skill](https://github.com/giakiet22102006/antigravity-custom-theme-skill) (giấy phép MIT). Toàn bộ 12 cảnh nền Live ASCII nguyên bản và 5 bộ theme Atmosphere được chuyển thể từ [0toshigami/claude-desktop-themes](https://github.com/0toshigami/claude-desktop-themes) (giấy phép MIT), kết hợp hiệu ứng quang học WebGL2 lấy cảm hứng từ [liquidglass.onemorethink.dev](https://liquidglass.onemorethink.dev/).
 
 ---
 
@@ -20,15 +20,48 @@ Hệ thống vận hành theo mô hình hai lớp tách biệt nhằm giữ ổn
    - Theo dõi `dist/theme_payload.js` theo cặp `(modified, len)` để hot-reload đúng lúc, lưu thiết lập qua `Runtime.addBinding` (`agySaveThemeConfig`) bằng ghi file atomic vào `theme_config.json` và đồng bộ delta (`skipSave: true`) giữa các cửa sổ.
 
 2. **Bộ máy giao diện runtime (`engine/core.js`) & Trình đóng gói Lazy HTTP (`src/builder.rs`):**
-   - `agy-theme.exe build` trộn `themes/themes.json` + `engine/core.js` thành `dist/theme_payload.js` gọn nhẹ (**278.6 KB**): chỉ nhúng nội tuyến các SVG nhỏ và 3 subset phông Mali WOFF2; toàn bộ ảnh nền, video MP4, starfield, icon và voice được giữ làm đường dẫn tương đối để tải theo nhu cầu qua HTTP Media Server.
+   - `agy-theme.exe build` trộn `themes/themes.json` + `engine/core.js` thành `dist/theme_payload.js` gọn nhẹ (**< 120 KB**, ~116 KB) và phát hành kèm các module Lazy HTTP (`studio.js`, `boot.js`, `reveal.js`, `liquid.js`, `skins.js`): chỉ nhúng nội tuyến các SVG nhỏ và 3 subset phông Mali WOFF2; toàn bộ ảnh nền, video MP4, hiệu ứng WebGL2/ASCII, icon và voice được tải theo nhu cầu qua HTTP Media Server.
    - `engine/core.js` duy trì **0 `:has()`** toàn cục và **0 live `backdrop-filter: blur(...)`** toàn cục, dùng `ResizeObserver` thay cho polling trong `tick()`, dùng `blob:` URL kèm LRU revoke, tạm dừng `<video>` khi `document.hidden`, và pre-bake lớp kính mờ trên canvas offscreen (`syncPrebakedGlass`).
+
+---
+
+## Các giao diện & nâng cấp UI đã thêm (Fork Highlights)
+
+Bản fork nâng cấp từ **4 preset Classic** lên **23 theme & 23 gói UI Style Pack trọn bộ 1-click**, đồng thời đồng bộ giao diện xuyên suốt toàn bộ ứng dụng:
+
+1. **Liquid Glass 3D WebGL2 (`engine/liquid.js`):**
+   - Mô phỏng thấu kính lồi 3D, viền tán sắc/tụ sáng và vật lý lò xo theo con trỏ chuột theo thời gian thực qua WebGL2.
+   - Gồm 3 gói 1-click: **`Liquid Glass (WLOP)`**, **`Liquid Glass Prism`** (mặc định khi cài mới), **`Liquid Glass Live`** (video nền).
+2. **12 cảnh nền Live ASCII nguyên bản (`engine/skins.js`):**
+   - Chuyển thể trọn bộ Canvas 2D renderer, Scene Kit và đủ 12 scene gốc từ [0toshigami/claude-desktop-themes](https://github.com/0toshigami/claude-desktop-themes):
+     - **`Moonlit ASCII`** (trăng khuyết, mây trôi, sao băng)
+     - **`Clawd ASCII`** (tia lửa 11 nhánh, than hồng & Clawd tuần tra)
+     - **`Cloud Drift ASCII`** *(nền sáng)* (mây trắng & chim lượn trên bầu trời xanh)
+     - **`Honu Lagoon ASCII`** (rùa biển bơi qua đầm san hô & tia nắng)
+     - **`Koi Pond ASCII`** (cá Koi 3 màu bơi quanh lá sen & hoa súng)
+     - **`Jellyfish ASCII`** (sứa phát quang nhịp chuông giữa biển sâu)
+     - **`Lantern Night ASCII`** (đèn hoa đăng trôi sông & bóng nước phản chiếu)
+     - **`Fireflies ASCII`** (đồng cỏ đêm & đom đóm lập lòe)
+     - **`Neon Rain ASCII`** (phố đêm cyberpunk, biển hiệu neon & mưa rơi)
+     - **`Sakura Dusk ASCII`** (hoàng hôn tím & cánh hoa bay)
+     - **`Snow Cabin ASCII`** (nhà gỗ sáng đèn, khói bếp & tuyết rơi)
+     - **`Star Voyage ASCII`** (phi thuyền bay qua hành tinh vành đai & sao băng)
+   - Tự động làm mờ cột chat giữa khi có hội thoại, đọc động bề rộng sidebar và tạm dừng render khi ẩn cửa sổ.
+3. **5 bộ Atmosphere CSS (`engine/skins.js`):**
+   - **`Terminal CRT`** (scanline CRT, chữ phát sáng xanh phosphor & dấu `>` trước tin nhắn user), **`Sakura Blossom`** *(nền sáng)* (cánh hoa đào SVG rơi nhẹ), **`Old Paper`** *(nền sáng)* (giấy cổ sepia dịu mắt), **`Night Sea`** (sao đêm & sóng biển cuộn êm) và **`Sunset Cloud`** (ánh hoàng hôn san hô & mây trôi chậm).
+4. **4 bộ Classic gốc:** `Gemini-chan Live`, `Furina Live`, `WLOP Cosmic`, `Midnight Obsidian`.
+5. **UI Style Packs trọn bộ 1-click (`engine/studio.js`):**
+   - 23 thẻ chọn phong cách áp dụng đồng bộ nền + bong bóng + khung nhập + hiệu ứng WebGL2/ASCII + bảng màu chữ chỉ bằng 1 lần bấm, kèm 5 tab lọc nhanh (`Tất cả (23)`, `Liquid Glass (3)`, `ASCII Live (12)`, `Atmosphere (5)`, `Classic (3)`).
+6. **Đồng bộ giao diện toàn màn hình (`engine/core.js`, `engine/liquid.js`, `engine/skins.js`):**
+   - Sidebar nổi bo tròn (tự co gọn không che mất breadcrumb khi thu gọn), ghim nút **`Custom theme`** cố định ngay trên `Settings`.
+   - Thanh tiêu đề nổi liền mạch trên đỉnh, thẻ Agent bo tròn tự ẩn hộp rỗng khi đang chờ, khung nhập chat đồng tâm `22px` & các pill tạo chat mới, bảng nổi **Overview** (`.animate-overview-panel`) và cụm menu nổi **Model / Usage** (`.agy-overlay.surface-glass`), vẫn giữ bảng **Settings** sắc nét.
 
 ---
 
 ## Tính năng chính
 
 - **Chế độ nền Ảnh tĩnh và Video động tách biệt:** Quản lý riêng danh sách ảnh tĩnh và video đã tải lên; tự động lưu lịch sử mỗi khi chọn tệp mới, hỗ trợ xem trước và xóa trực tiếp từng mục khỏi ổ cứng.
-- **Preset mặc định đi kèm:** Bao gồm `Gemini-chan Live` (`themes/assets/wallpapergeminichan.mp4`), `Furina Live` (`themes/assets/furina-bg.mp4`), `WLOP Cosmic` và `Midnight Obsidian`.
+- **23 Preset dựng sẵn đi kèm:** Bao gồm 3 gói **Liquid Glass**, 12 cảnh **Live ASCII**, 5 theme **Atmosphere** và 4 preset **Classic** (`Gemini-chan Live`, `Furina Live`, `WLOP Cosmic`, `Midnight Obsidian`); mặc định cài mới dùng `Liquid Glass Prism`.
 - **Hiệu ứng vẽ nét và loang màu (Sketch Reveal):** Trích xuất đường nét trực tiếp từ khung hình video hoặc ảnh nền hiện tại qua thuật toán biên cạnh đa kênh màu kết hợp làm mượt đường cong.
 - **Màn hình khởi động (Boot HUD):** Giao diện khởi động Starfield kèm 4 đoạn voice Arisu-Tawa, có thể bật/tắt hoặc phát lại từ bảng cài đặt.
 - **Câu chào tùy chỉnh (Custom Greeting):** Cho phép tự soạn danh sách câu chào ngẫu nhiên hiển thị trên màn hình hội thoại trống bằng bộ phông chữ viết tay Mali đóng gói ngoại tuyến.
@@ -150,12 +183,17 @@ Số liệu đo trực tiếp trên cùng máy Windows và cửa sổ Antigravit
 ├── tests/
 │   └── integration_tests.rs   # 6 integration test CLI, Lazy HTTP builder, HTTP Range/upload/delete, CDP, config/MD5
 ├── engine/
-│   └── core.js                # Mã nguồn giao diện runtime (0 :has(), 0 live blur, Boot HUD, Sketch Reveal, Modal)
+│   ├── core.js                # Mã nguồn giao diện runtime (0 :has(), 0 live blur, Overview/Overlay sync)
+│   ├── studio.js              # Bảng Custom Theme Studio & 23 gói UI Style Pack 1-click (Lazy HTTP)
+│   ├── liquid.js              # Trình dựng khúc xạ quang học 3D WebGL2 & vật lý lò xo (Lazy HTTP)
+│   ├── skins.js               # Engine Live ASCII (12 cảnh gốc) & 5 lớp Atmosphere CSS (Lazy HTTP)
+│   ├── boot.js                # Màn hình khởi động Starfield HUD + Arisu-Tawa Voice (Lazy HTTP)
+│   └── reveal.js              # Hiệu ứng Sketch Bloom Reveal trích xuất biên cạnh (Lazy HTTP)
 ├── scripts/
 │   ├── install-win.ps1        # Wrapper PowerShell gọi target/release/agy-theme.exe install
 │   └── install-unix.sh        # Wrapper Bash cho macOS / Linux
 ├── themes/
-│   ├── themes.json            # Khai báo 4 preset giao diện mặc định
+│   ├── themes.json            # Khai báo 23 preset giao diện (Liquid Glass, Live ASCII, Atmosphere, Classic)
 │   ├── assets/                # Video, poster, phông chữ Mali WOFF2 và âm thanh mặc định
 │   └── user_media/            # Tệp người dùng tải lên
 ├── docs/
@@ -167,6 +205,15 @@ Số liệu đo trực tiếp trên cùng máy Windows và cửa sổ Antigravit
 ├── SKILL.md                   # Đặc tả cấu trúc Skill
 └── LICENSE                    # Giấy phép MIT
 ```
+
+---
+
+## Nguồn tham khảo & Ghi nhận bản quyền
+
+- **Repo fork gốc (Tawa Rust Edition):** [furinamikuvn/antigravity-custom-theme-mod](https://github.com/furinamikuvn/antigravity-custom-theme-mod) (Giấy phép MIT)
+- **Dự án Antigravity Custom Theme nền gốc:** [giakiet22102006/antigravity-custom-theme-skill](https://github.com/giakiet22102006/antigravity-custom-theme-skill) (Giấy phép MIT)
+- **Engine Live ASCII, 12 cảnh động & 5 theme Atmosphere:** [0toshigami/claude-desktop-themes](https://github.com/0toshigami/claude-desktop-themes) (Giấy phép MIT, Copyright © 2026 0toshigami)
+- **Tham khảo hiệu ứng quang học Liquid Glass:** [liquidglass.onemorethink.dev](https://liquidglass.onemorethink.dev/)
 
 ---
 
