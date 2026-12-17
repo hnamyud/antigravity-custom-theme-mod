@@ -341,12 +341,155 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
       id: 'official-ember', cat: 'official', name: 'Ember', badge: 'Ember SVG',
       desc: 'Ánh lửa ấm góc màn hình & tàn tro bay lên',
       config: { themeName: 'Ember', bubbleName: 'Ember', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'shader-event-horizon', cat: 'shader', name: 'Event Horizon', badge: 'Black Hole',
+      desc: 'Hố đen Schwarzschild · Đĩa bồi tụ & vòng photon',
+      config: { themeName: 'Event Horizon', bubbleName: 'Event Horizon', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'shader-blue-marble', cat: 'shader', name: 'Blue Marble', badge: 'Earth ISS',
+      desc: 'Trái Đất từ quỹ đạo · Mây xoáy, ánh nắng & đèn đêm',
+      config: { themeName: 'Blue Marble', bubbleName: 'Blue Marble', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'shader-matrix-rain', cat: 'shader', name: 'Matrix Rain', badge: 'Digital Rain',
+      desc: 'Mưa mã số 2 tầng WebGL2 · Phản ứng theo con trỏ',
+      config: { themeName: 'Matrix Rain', bubbleName: 'Matrix Rain', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'shader-fourfiveone', cat: 'shader', name: 'FourFiveOne', badge: 'Fluid Fire',
+      desc: 'Ngọn lửa lỏng Fahrenheit 451 & tàn hồng bay lên',
+      config: { themeName: 'FourFiveOne', bubbleName: 'FourFiveOne', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'shader-moebius', cat: 'shader', name: 'Moebius', badge: '3D Ribbon',
+      desc: 'Dải Möbius 3D raymarched ánh sắc cầu vồng',
+      config: { themeName: 'Moebius', bubbleName: 'Moebius', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'shader-aurora-curtains', cat: 'shader', name: 'Aurora Curtains', badge: 'Northern Lights',
+      desc: 'Màn cực quang uốn lượn & bóng hồ đêm Bắc Cực',
+      config: { themeName: 'Aurora Curtains', bubbleName: 'Aurora Curtains', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'shader-holo-damascus-dark', cat: 'shader', name: 'Holo Damascus Dark', badge: 'Prism Dark',
+      desc: 'Vân thép Damascus phát quang ánh sắc trên nền tối',
+      config: { themeName: 'Holo Damascus Dark', bubbleName: 'Holo Damascus Dark', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'shader-holo-damascus-light', cat: 'shader', name: 'Holo Damascus Light', badge: 'Prism Light',
+      desc: 'Lụa ngọc trai sáng · Đường vân ánh sắc dịu mắt',
+      config: { themeName: 'Holo Damascus Light', bubbleName: 'Holo Damascus Light', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 20, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'shader-cosmos', cat: 'shader', name: 'Cosmos', badge: 'Deep Nebula',
+      desc: 'Tinh vân vũ trụ đa tầng & trường sao parallax',
+      config: { themeName: 'Cosmos', bubbleName: 'Cosmos', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'shader-dark-fleet', cat: 'shader', name: 'Dark Fleet', badge: 'Tactical',
+      desc: 'Radar chỉ huy không gian & vệt tàu siêu thanh',
+      config: { themeName: 'Dark Fleet', bubbleName: 'Dark Fleet', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'overhaul-claudecord-ash', cat: 'overhaul', name: 'Claudecord Ash', badge: 'Discord Ash',
+      desc: 'Giao diện Discord Ash · Viền blurple & thẻ embed',
+      config: { themeName: 'Claudecord Ash', bubbleName: 'Claudecord Ash', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'overhaul-claudecord-dark', cat: 'overhaul', name: 'Claudecord Dark', badge: 'Discord Dark',
+      desc: 'Giao diện Discord Dark hiện đại · Viền blurple',
+      config: { themeName: 'Claudecord Dark', bubbleName: 'Claudecord Dark', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'overhaul-claudecord-onyx', cat: 'overhaul', name: 'Claudecord Onyx', badge: 'Discord OLED',
+      desc: 'Giao diện Discord OLED đen sâu · Tương phản cao',
+      config: { themeName: 'Claudecord Onyx', bubbleName: 'Claudecord Onyx', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'overhaul-claudecord-light', cat: 'overhaul', name: 'Claudecord Light', badge: 'Discord Light',
+      desc: 'Giao diện Discord nền sáng · Bong bóng tím nhạt',
+      config: { themeName: 'Claudecord Light', bubbleName: 'Claudecord Light', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 20, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'overhaul-pixel-office', cat: 'overhaul', name: 'Pixel Office', badge: 'Pixel Agents',
+      desc: 'Văn phòng pixel 2D · Dev đi lại giữa bàn, server & bếp',
+      config: { themeName: 'Pixel Office', bubbleName: 'Pixel Office', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'overhaul-pixel-cats', cat: 'overhaul', name: 'Pixel Cats', badge: 'Cozy Pixel',
+      desc: 'Phòng đêm cửa sổ trăng sao & 3 chú mèo pixel',
+      config: { themeName: 'Pixel Cats', bubbleName: 'Pixel Cats', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'overhaul-cat-parade', cat: 'overhaul', name: 'Cat Parade', badge: 'Pixel Parade',
+      desc: 'Đêm đèn lồng · Đoàn mèo pixel diễu hành cuối trang',
+      config: { themeName: 'Cat Parade', bubbleName: 'Cat Parade', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'overhaul-bat-cave', cat: 'overhaul', name: 'Bat Cave', badge: 'Dark HUD',
+      desc: 'Dark Knight HUD · Logo xoay, đồng hồ & radar chiến thuật',
+      config: { themeName: 'Bat Cave', bubbleName: 'Bat Cave', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'scenery-snowfall', cat: 'scenery', name: 'Snowfall', badge: 'Winter',
+      desc: 'Đêm tuyết rơi nhẹ qua rừng thông & ánh trăng mờ',
+      config: { themeName: 'Snowfall', bubbleName: 'Snowfall', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'scenery-rainy-window', cat: 'scenery', name: 'Rainy Window', badge: 'Rain Bokeh',
+      desc: 'Cửa sổ đêm mưa · Ánh đèn bokeh & giọt nước lăn chậm',
+      config: { themeName: 'Rainy Window', bubbleName: 'Rainy Window', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'scenery-paper-sunset', cat: 'scenery', name: 'Paper Sunset', badge: 'Cut Paper',
+      desc: 'Hoàng hôn giấy cắt nhiều lớp · Mặt trời ấm & chim bay',
+      config: { themeName: 'Paper Sunset', bubbleName: 'Paper Sunset', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'scenery-garden', cat: 'scenery', name: 'Garden', badge: 'Day Light',
+      desc: 'Vườn lá ban ngày dịu mắt · Bướm bay & nắng ấm',
+      config: { themeName: 'Garden', bubbleName: 'Garden', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 20, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'scenery-starry-acropolis', cat: 'scenery', name: 'Starry Acropolis', badge: 'Night Sky',
+      desc: 'Đền Parthenon trên đồi cao dưới bầu trời sao Hy Lạp',
+      config: { themeName: 'Starry Acropolis', bubbleName: 'Starry Acropolis', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'scenery-neon-tokyo', cat: 'scenery', name: 'Neon Tokyo', badge: 'Cyberpunk',
+      desc: 'Phố đêm Tokyo mưa neon · Biển hiệu hồng & xanh lam',
+      config: { themeName: 'Neon Tokyo', bubbleName: 'Neon Tokyo', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'scenery-marina-bay', cat: 'scenery', name: 'Marina Bay', badge: 'Harbor',
+      desc: 'Chạng vạng vịnh Marina · Ánh đèn & sóng nước lấp lánh',
+      config: { themeName: 'Marina Bay', bubbleName: 'Marina Bay', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'scenery-wired-dusk', cat: 'scenery', name: 'Wired Dusk', badge: 'Twilight',
+      desc: 'Hoàng hôn anime cổ điển · Cột điện & dây cáp đung đưa',
+      config: { themeName: 'Wired Dusk', bubbleName: 'Wired Dusk', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'scenery-hive-night', cat: 'scenery', name: 'Hive Night', badge: 'Hex Grid',
+      desc: 'Lưới tổ ong hình học phát sáng nhịp vàng hổ phách',
+      config: { themeName: 'Hive Night', bubbleName: 'Hive Night', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'scenery-sparks', cat: 'scenery', name: 'Sparks of Civilization', badge: 'Ember Night',
+      desc: 'Ánh lửa làng quê đêm sao & tàn lửa bay lên',
+      config: { themeName: 'Sparks of Civilization', bubbleName: 'Sparks of Civilization', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
     }
   ];
 
   const PACK_TABS = [
     { id: 'all', label: 'Tất cả' },
     { id: 'official', label: 'Claude Official' },
+    { id: 'shader', label: 'GPU Shaders' },
+    { id: 'overhaul', label: 'UI & Scenes' },
+    { id: 'scenery', label: 'Scenery' },
     { id: 'glass', label: 'Liquid Glass' },
     { id: 'ascii', label: 'ASCII Live' },
     { id: 'atmo', label: 'Atmosphere' },
@@ -398,9 +541,12 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
                 : (th.pureBg || th.bg || 'linear-gradient(135deg, #0f172a, #1e293b)');
               const is3D = Boolean(pack.config.liquidGlass);
               const isOff = pack.cat === 'official';
-              const badgeColor = is3D ? '#e0f2fe' : (isOff ? '#fde68a' : (pack.cat === 'ascii' ? '#a5f3fc' : '#f4f4f5'));
-              const badgeBorder = is3D ? 'rgba(186,230,253,0.45)' : (isOff ? 'rgba(251,191,36,0.48)' : 'rgba(255,255,255,0.28)');
-              const badgeBg = is3D ? 'rgba(56,189,248,0.22)' : (isOff ? 'rgba(180,83,9,0.42)' : 'rgba(15,23,42,0.68)');
+              const isSh = pack.cat === 'shader';
+              const isOv = pack.cat === 'overhaul';
+              const isSc = pack.cat === 'scenery';
+              const badgeColor = is3D ? '#e0f2fe' : (isOff ? '#fde68a' : (isSh ? '#e9d5ff' : (isOv ? '#c7d2fe' : (isSc ? '#a7f3d0' : (pack.cat === 'ascii' ? '#a5f3fc' : '#f4f4f5')))));
+              const badgeBorder = is3D ? 'rgba(186,230,253,0.45)' : (isOff ? 'rgba(251,191,36,0.48)' : (isSh ? 'rgba(192,132,252,0.50)' : (isOv ? 'rgba(99,102,241,0.55)' : (isSc ? 'rgba(52,211,153,0.50)' : 'rgba(255,255,255,0.28)'))));
+              const badgeBg = is3D ? 'rgba(56,189,248,0.22)' : (isOff ? 'rgba(180,83,9,0.42)' : (isSh ? 'rgba(88,28,135,0.46)' : (isOv ? 'rgba(67,56,202,0.44)' : (isSc ? 'rgba(6,95,70,0.44)' : 'rgba(15,23,42,0.68)'))));
               return `
                 <div class="agy-style-pack-card" data-pack-id="${escapeHtml(pack.id)}" style="border-radius: 14px; border: ${isSelected ? '1.5px solid rgba(186, 230, 253, 0.78)' : '1px solid rgba(255, 255, 255, 0.14)'}; background: ${isSelected ? 'rgba(186, 230, 253, 0.11)' : 'rgba(255, 255, 255, 0.04)'}; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; content-visibility: auto; contain-intrinsic-size: auto 108px; transition: border-color 0.15s ease, background-color 0.15s ease;">
                   <div style="height: 52px; width: 100%; background-image: ${thumbBg}; background-size: cover; background-position: ${th.bgPosition || 'center'}; position: relative; padding: 7px 10px; display: flex; justify-content: space-between; align-items: flex-start;">
