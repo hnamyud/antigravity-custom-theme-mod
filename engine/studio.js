@@ -22,6 +22,8 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
     STORAGE_BOOT_INTRO,
     STORAGE_SKETCH_REVEAL,
     STORAGE_TAWA_GREETING,
+    STORAGE_LIQUID_GLASS,
+    STORAGE_LIQUID_REFRACT,
     CHECK_SVG,
     INPUT_STYLES,
     escapeHtml,
@@ -88,13 +90,13 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
       `;
 
       backdrop.innerHTML = `
-        <div id="agy-custom-theme-modal-dialog" style="background: rgba(16, 12, 11, 0.97); border: 1.2px solid rgba(212, 148, 106, 0.35); border-radius: 18px; width: 100%; max-width: 900px; height: 86vh; max-height: 860px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9), 0 0 32px rgba(224, 142, 85, 0.25); font-family: system-ui, -apple-system, sans-serif;">
-          <div id="agy-custom-theme-modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 18px 26px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); background: rgba(22, 16, 14, 0.85);">
+        <div id="agy-custom-theme-modal-dialog" style="background: rgba(14, 18, 30, 0.92); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 22px; width: 100%; max-width: 900px; height: 86vh; max-height: 860px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 28px 72px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.26); font-family: system-ui, -apple-system, sans-serif;">
+          <div id="agy-custom-theme-modal-header" style="display: flex; justify-content: space-between; align-items: center; padding: 18px 26px; border-bottom: 1px solid rgba(255, 255, 255, 0.10); background: rgba(255, 255, 255, 0.04);">
             <div style="display: flex; align-items: center; gap: 10px;">
-              <span style="font-size: 17px; font-weight: 600; color: #f4f4f5; letter-spacing: -0.2px;">Custom Theme Studio</span>
-              <span id="agy-custom-theme-badge" style="font-size: 11.5px; padding: 2.5px 9px; border-radius: 9999px; background: rgba(224, 142, 85, 0.2); color: #e08e55; font-weight: 500; border: 1px solid rgba(224, 142, 85, 0.3);">${THEME_KEYS.length} Preset${THEME_KEYS.length > 1 ? 's' : ''}</span>
+              <span style="font-size: 17px; font-weight: 600; color: #f8fafc; letter-spacing: -0.2px;">Custom Theme Studio</span>
+              <span id="agy-custom-theme-badge" style="font-size: 11.5px; padding: 2.5px 10px; border-radius: 9999px; background: rgba(255, 255, 255, 0.12); color: #e2e8f0; font-weight: 500; border: 1px solid rgba(255, 255, 255, 0.22);">${THEME_KEYS.length} Preset${THEME_KEYS.length > 1 ? 's' : ''}</span>
             </div>
-            <button id="agy-theme-modal-close-btn" type="button" style="background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); color: #d4d4d8; cursor: pointer; width: 30px; height: 30px; border-radius: 8px; font-size: 15px; display: flex; align-items: center; justify-content: center; transition: all 0.15s ease;">✕</button>
+            <button id="agy-theme-modal-close-btn" type="button" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); color: #e2e8f0; cursor: pointer; width: 32px; height: 32px; border-radius: 9999px; font-size: 15px; display: flex; align-items: center; justify-content: center; transition: all 0.2s ease;">✕</button>
           </div>
           <div id="agy-theme-modal-body" style="flex: 1; overflow-y: auto; height: 100%;"></div>
         </div>
@@ -132,11 +134,11 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
 
     container.innerHTML = `
       <div id="agy-theme-scroll-container" style="padding: 24px 32px 48px 32px; max-width: 860px; margin: 0 auto; overflow-y: auto; height: 100%; color: #f4f4f5;">
-        <div style="border: 1px solid ${mainTheme.borderColor}; background: ${mainTheme.cardBg || 'rgba(22, 16, 14, 0.72)'}; border-radius: 12px; padding: 16px 20px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px;">
+        <div style="border: 1px solid ${mainTheme.borderColor}; background: ${mainTheme.cardBg || 'rgba(255, 255, 255, 0.06)'}; border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); padding: 16px 20px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px;">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
             <div>
-              <div style="font-size: 14.5px; font-weight: 600; color: #f4f4f5; margin-bottom: 2px;">Wallpaper, Pre-Baked Blur & Config</div>
-              <div style="font-size: 12.5px; color: #a1a1aa;">Balance artwork clarity, 120fps pre-baked frosted glass blur, or share config JSON.</div>
+              <div style="font-size: 14.5px; font-weight: 600; color: #f4f4f5; margin-bottom: 2px;">Liquid Glass, Refraction &amp; Config</div>
+              <div style="font-size: 12.5px; color: #a1a1aa;">Tune WebGL2 optical refraction, frost blur, artwork clarity, or share config JSON.</div>
             </div>
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
               <label style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: #d4d4d8; cursor: pointer;">
@@ -145,35 +147,44 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
               </label>
               <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #a1a1aa;">
                 Dim
-                <input id="agy-dim-slider" type="range" min="15" max="92" value="${st.dimming}" style="width: 96px; cursor: pointer; accent-color: #ffffff; height: 5px;" />
+                <input id="agy-dim-slider" type="range" min="15" max="92" value="${st.dimming}" style="width: 84px; cursor: pointer; accent-color: #ffffff; height: 5px;" />
                 <span id="agy-dim-val" style="min-width: 32px; text-align: right;">${st.dimming}%</span>
               </label>
               <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #a1a1aa;">
                 Blur
-                <input id="agy-blur-slider" type="range" min="0" max="16" value="${st.glassBlur}" style="width: 78px; cursor: pointer; accent-color: ${mainTheme.primary}; height: 5px;" />
+                <input id="agy-blur-slider" type="range" min="0" max="16" value="${st.glassBlur}" style="width: 72px; cursor: pointer; accent-color: ${mainTheme.primary}; height: 5px;" />
                 <span id="agy-blur-val" style="min-width: 30px; text-align: right;">${st.glassBlur}px</span>
               </label>
-              <div style="display: inline-flex; border-radius: 8px; overflow: hidden; border: 1px solid ${mainTheme.borderColor}; background: rgba(0,0,0,0.28);">
-                <button id="agy-mode-image" type="button" style="padding: 4px 10px; font-size: 11.5px; cursor: pointer; border: none; background: ${st.wpMode === 'image' ? 'rgba(255,255,255,0.18)' : 'transparent'}; color: ${st.wpMode === 'image' ? '#ffffff' : '#a1a1aa'}; font-weight: ${st.wpMode === 'image' ? '600' : '400'};">Ảnh tĩnh</button>
-                <button id="agy-mode-video" type="button" style="padding: 4px 10px; font-size: 11.5px; cursor: pointer; border: none; border-left: 1px solid ${mainTheme.borderColor}; background: ${st.wpMode === 'video' ? 'rgba(255,255,255,0.18)' : 'transparent'}; color: ${st.wpMode === 'video' ? '#ffffff' : '#a1a1aa'}; font-weight: ${st.wpMode === 'video' ? '600' : '400'};">Video động</button>
+              <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #a1a1aa;">
+                Refract
+                <input id="agy-refract-slider" type="range" min="0" max="100" value="${st.liquidRefraction}" style="width: 72px; cursor: pointer; accent-color: ${mainTheme.secondary || mainTheme.primary}; height: 5px;" />
+                <span id="agy-refract-val" style="min-width: 32px; text-align: right;">${st.liquidRefraction}%</span>
+              </label>
+              <div style="display: inline-flex; border-radius: 9999px; overflow: hidden; border: 1px solid ${mainTheme.borderColor}; background: rgba(0,0,0,0.28);">
+                <button id="agy-mode-image" type="button" style="padding: 4px 11px; font-size: 11.5px; cursor: pointer; border: none; background: ${st.wpMode === 'image' ? 'rgba(255,255,255,0.18)' : 'transparent'}; color: ${st.wpMode === 'image' ? '#ffffff' : '#a1a1aa'}; font-weight: ${st.wpMode === 'image' ? '600' : '400'};">Ảnh tĩnh</button>
+                <button id="agy-mode-video" type="button" style="padding: 4px 11px; font-size: 11.5px; cursor: pointer; border: none; border-left: 1px solid ${mainTheme.borderColor}; background: ${st.wpMode === 'video' ? 'rgba(255,255,255,0.18)' : 'transparent'}; color: ${st.wpMode === 'video' ? '#ffffff' : '#a1a1aa'}; font-weight: ${st.wpMode === 'video' ? '600' : '400'};">Video động</button>
               </div>
-              <label style="padding: 5px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); border: 1px solid ${mainTheme.borderColor}; color: #f4f4f5; font-size: 12px; cursor: pointer; white-space: nowrap;">
+              <label style="padding: 5px 11px; border-radius: 9999px; background: rgba(255, 255, 255, 0.10); border: 1px solid ${mainTheme.borderColor}; color: #f4f4f5; font-size: 12px; cursor: pointer; white-space: nowrap;">
                 Chọn Ảnh / Video
                 <input id="agy-wp-upload" type="file" accept="image/*,video/mp4,video/webm,video/quicktime,video/*" style="display: none;" />
               </label>
-              <button id="agy-export-btn" type="button" style="padding: 5px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); color: #f4f4f5; font-size: 12px; cursor: pointer; white-space: nowrap;">
+              <button id="agy-export-btn" type="button" style="padding: 5px 11px; border-radius: 9999px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); color: #f4f4f5; font-size: 12px; cursor: pointer; white-space: nowrap;">
                 Export JSON
               </button>
-              <button id="agy-import-toggle" type="button" style="padding: 5px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); color: #f4f4f5; font-size: 12px; cursor: pointer; white-space: nowrap;">
+              <button id="agy-import-toggle" type="button" style="padding: 5px 11px; border-radius: 9999px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18); color: #f4f4f5; font-size: 12px; cursor: pointer; white-space: nowrap;">
                 Import JSON
               </button>
-              <button id="agy-reset-btn" type="button" style="padding: 5px 10px; border-radius: 8px; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; font-size: 12px; cursor: pointer; white-space: nowrap;">
+              <button id="agy-reset-btn" type="button" style="padding: 5px 11px; border-radius: 9999px; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.35); color: #fca5a5; font-size: 12px; cursor: pointer; white-space: nowrap;">
                 Reset
               </button>
             </div>
           </div>
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.07);">
             <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+              <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #e2e8f0; font-weight: 500; cursor: pointer;">
+                <input id="agy-liquid-toggle" type="checkbox" ${st.liquidGlass ? 'checked' : ''} style="accent-color: ${mainTheme.secondary || mainTheme.primary}; cursor: pointer;" />
+                Liquid Glass (WebGL2)
+              </label>
               <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #d4d4d8; cursor: pointer;">
                 <input id="agy-boot-toggle" type="checkbox" ${st.bootIntro ? 'checked' : ''} style="accent-color: ${mainTheme.primary}; cursor: pointer;" />
                 Boot Intro + Tawa Voice
@@ -245,7 +256,7 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
           </div>
         </div>
 
-        <div style="border: 1px solid ${mainTheme.borderColor}; background: ${mainTheme.cardBg || 'rgba(22, 16, 14, 0.72)'}; border-radius: 12px; padding: 14px 20px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="border: 1px solid ${mainTheme.borderColor}; background: ${mainTheme.cardBg || 'rgba(255, 255, 255, 0.06)'}; border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14); padding: 14px 20px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 10px;">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
             <div>
               <div style="font-size: 14px; font-weight: 600; color: #f4f4f5; margin-bottom: 2px;">Chat Avatars (User & AI Agent)</div>
@@ -295,7 +306,7 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
               const stickerW = Math.round((th.stickerW || 0) * 0.78);
               const stickerH = th.isOrnament ? Math.round((th.stickerH || 0) * 0.8) : Math.round((th.stickerH || 0) * 0.78);
               return `
-                <div class="agy-bubble-card" data-name="${name}" style="position: relative; border-radius: 12px; border: ${isSelected ? '1.5px solid #f4f4f5' : '1px solid rgba(255, 255, 255, 0.12)'}; background: ${isSelected ? 'rgba(42, 34, 30, 0.68)' : 'rgba(14, 12, 12, 0.78)'}; padding: 24px 18px 14px 18px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 112px; transition: border-color 0.15s ease, background-color 0.15s ease;">
+                <div class="agy-bubble-card" data-name="${name}" style="position: relative; border-radius: 16px; border: ${isSelected ? '1.5px solid rgba(255, 255, 255, 0.72)' : '1px solid rgba(255, 255, 255, 0.14)'}; background: ${isSelected ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.04)'}; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); padding: 24px 18px 14px 18px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; min-height: 112px; transition: border-color 0.15s ease, background-color 0.15s ease;">
                   <div style="display: flex; justify-content: center; align-items: center; width: 100%; margin-top: 6px; margin-bottom: 10px;">
                     <div style="position: relative; width: 192px; height: 46px; padding: 1.2px; border-radius: ${th.isScroll ? '6px' : '12px'}; background: ${th.frameBg}; box-shadow: 0 4px 14px rgba(0,0,0,0.45), 0 0 10px ${th.glow};">
                       <div style="position: relative; width: 100%; height: 100%; background: ${th.bg}; border: ${th.innerBorder || '1px solid ' + th.borderColor}; border-radius: ${th.isScroll ? '4px' : '11px'}; display: flex; align-items: center; padding: 0 16px;">
@@ -324,14 +335,21 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
               const previewStickerStyle = activeBubbleTh.isOrnament
                 ? 'top: -12px; right: 10px; width: 72px; height: 22px; background-position: center;'
                 : 'top: -22px; right: 10px; width: 32px; height: 28px; background-position: bottom center;';
-              const previewInnerBg = key === 'glass'
+              const previewInnerBg = key === 'liquid'
+                ? 'linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(14, 20, 36, 0.36) 100%)'
+                : key === 'glass'
                 ? (activeBubbleTh.inputGlassBg || 'rgba(20, 15, 13, 0.45)')
                 : (activeBubbleTh.inputCardBg || 'rgba(26, 18, 15, 0.92)');
+              const previewOuterBg = key === 'liquid'
+                ? 'linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.12) 48%, rgba(186, 230, 253, 0.34) 100%)'
+                : key === 'double_gold'
+                ? 'linear-gradient(135deg, #f59e0b, #fbbf24)'
+                : activeBubbleTh.frameBg;
               return `
-                <div class="agy-input-card" data-style="${key}" style="border-radius: 12px; border: ${isSelected ? '1.5px solid #f4f4f5' : '1px solid rgba(255, 255, 255, 0.12)'}; background: ${isSelected ? 'rgba(42, 34, 30, 0.68)' : 'rgba(14, 12, 12, 0.78)'}; padding: 16px 18px; cursor: pointer; display: flex; flex-direction: column; gap: 12px; transition: border-color 0.15s ease, background-color 0.15s ease;">
-                  <div class="agy-input-preview-outer" style="position: relative; margin-top: 8px; padding: 1.5px; border-radius: 10px; background: ${key === 'double_gold' ? 'linear-gradient(135deg, #f59e0b, #fbbf24)' : activeBubbleTh.frameBg};">
-                    <div class="agy-input-preview-sticker" style="position: absolute; ${previewStickerStyle} background-image: url('${activeBubbleTh.sticker || ''}'); background-size: contain; background-repeat: no-repeat; display: ${key !== 'minimal' && activeBubbleTh.sticker ? 'block' : 'none'}; pointer-events: none;"></div>
-                    <div class="agy-input-preview-inner" style="background: ${previewInnerBg}; border-radius: 9px; padding: 8px 12px; font-size: 12px; color: #a1a1aa; display: flex; justify-content: space-between; align-items: center;">
+                <div class="agy-input-card" data-style="${key}" style="border-radius: 16px; border: ${isSelected ? '1.5px solid rgba(255, 255, 255, 0.72)' : '1px solid rgba(255, 255, 255, 0.14)'}; background: ${isSelected ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.04)'}; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); padding: 16px 18px; cursor: pointer; display: flex; flex-direction: column; gap: 12px; transition: border-color 0.15s ease, background-color 0.15s ease;">
+                  <div class="agy-input-preview-outer" style="position: relative; margin-top: 8px; padding: ${key === 'liquid' ? '1px' : '1.5px'}; border-radius: ${key === 'liquid' ? '16px' : '10px'}; background: ${previewOuterBg};">
+                    <div class="agy-input-preview-sticker" style="position: absolute; ${previewStickerStyle} background-image: url('${activeBubbleTh.sticker || ''}'); background-size: contain; background-repeat: no-repeat; display: ${key !== 'minimal' && key !== 'liquid' && activeBubbleTh.sticker ? 'block' : 'none'}; pointer-events: none;"></div>
+                    <div class="agy-input-preview-inner" style="background: ${previewInnerBg}; border-radius: ${key === 'liquid' ? '15px' : '9px'}; padding: 8px 12px; font-size: 12px; color: #cbd5e1; display: flex; justify-content: space-between; align-items: center;">
                       <span>Ask anything, @ to mention...</span>
                       <span class="agy-input-preview-turbo" style="color: ${activeBubbleTh.primary}; font-size: 11px;">Send →</span>
                     </div>
@@ -359,19 +377,23 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
         const key = card.dataset.style;
         const outer = card.querySelector('.agy-input-preview-outer');
         if (outer) {
-          outer.style.background = key === 'double_gold'
+          outer.style.background = key === 'liquid'
+            ? 'linear-gradient(135deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.12) 48%, rgba(186, 230, 253, 0.34) 100%)'
+            : key === 'double_gold'
             ? 'linear-gradient(135deg, #f59e0b, #fbbf24)'
             : activeTh.frameBg;
         }
         const inner = card.querySelector('.agy-input-preview-inner');
         if (inner) {
-          inner.style.background = key === 'glass'
+          inner.style.background = key === 'liquid'
+            ? 'linear-gradient(160deg, rgba(255, 255, 255, 0.14) 0%, rgba(14, 20, 36, 0.36) 100%)'
+            : key === 'glass'
             ? (activeTh.inputGlassBg || 'rgba(20, 15, 13, 0.45)')
             : (activeTh.inputCardBg || 'rgba(26, 18, 15, 0.92)');
         }
         const sticker = card.querySelector('.agy-input-preview-sticker');
         if (sticker) {
-          if (key !== 'minimal' && activeTh.sticker) {
+          if (key !== 'minimal' && key !== 'liquid' && activeTh.sticker) {
             sticker.style.display = 'block';
             sticker.style.backgroundImage = `url('${activeTh.sticker}')`;
             if (activeTh.isOrnament) {
@@ -448,6 +470,21 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
       });
     }
 
+    const liquidToggle = container.querySelector('#agy-liquid-toggle');
+    if (liquidToggle) {
+      liquidToggle.addEventListener('change', (e) => {
+        applyTheme({ liquidGlass: e.target.checked });
+      });
+    }
+    const refractSlider = container.querySelector('#agy-refract-slider');
+    const refractVal = container.querySelector('#agy-refract-val');
+    if (refractSlider) {
+      refractSlider.addEventListener('input', (e) => {
+        const v = parseInt(e.target.value, 10);
+        if (refractVal) refractVal.textContent = v + '%';
+        applyTheme({ liquidRefraction: v }, { debounceSave: true });
+      });
+    }
     const bootToggle = container.querySelector('#agy-boot-toggle');
     if (bootToggle) {
       bootToggle.addEventListener('change', (e) => {
@@ -779,7 +816,7 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
             throw new Error('Config must be a JSON object');
           }
           const allowed = {};
-          const keys = ['themeName', 'bubbleName', 'inputStyle', 'dimming', 'wpEnabled', 'wpMode', 'customWp', 'customVideo', 'savedImages', 'savedVideos', 'taskVoices', 'taskVoiceEnabled', 'taskVoiceVol', 'customGreetings', 'userAvatar', 'agentAvatar', 'glassBlur', 'avatarSize', 'avatarRadius', 'bootIntro', 'sketchReveal', 'tawaGreeting'];
+          const keys = ['themeName', 'bubbleName', 'inputStyle', 'dimming', 'wpEnabled', 'wpMode', 'customWp', 'customVideo', 'savedImages', 'savedVideos', 'taskVoices', 'taskVoiceEnabled', 'taskVoiceVol', 'customGreetings', 'userAvatar', 'agentAvatar', 'glassBlur', 'avatarSize', 'avatarRadius', 'bootIntro', 'sketchReveal', 'tawaGreeting', 'liquidGlass', 'liquidRefraction'];
           keys.forEach((k) => {
             if (parsed[k] !== undefined) allowed[k] = parsed[k];
           });
@@ -809,15 +846,19 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
       localStorage.removeItem(STORAGE_BOOT_INTRO);
       localStorage.removeItem(STORAGE_SKETCH_REVEAL);
       localStorage.removeItem(STORAGE_TAWA_GREETING);
+      localStorage.removeItem(STORAGE_LIQUID_GLASS);
+      localStorage.removeItem(STORAGE_LIQUID_REFRACT);
       localStorage.removeItem(STORAGE_TASK_VOICE_ENABLED);
       localStorage.removeItem(STORAGE_TASK_VOICE_VOL);
       localStorage.removeItem(STORAGE_CUSTOM_GREETINGS);
       const defTh = THEMES[DEFAULT_THEME_KEY] || {};
       const defMode = defTh.wallpaperVideo ? 'video' : 'image';
+      const defLiquid = Boolean(defTh.liquidGlass);
+      const defInput = defLiquid ? 'liquid' : 'sync';
       applyTheme({
         themeName: DEFAULT_THEME_KEY,
         bubbleName: DEFAULT_THEME_KEY,
-        inputStyle: 'sync',
+        inputStyle: defInput,
         dimming: 69,
         wpEnabled: true,
         wpMode: defMode,
@@ -833,9 +874,14 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
         avatarRadius: 50,
         bootIntro: true,
         sketchReveal: true,
-        tawaGreeting: true
+        tawaGreeting: true,
+        liquidGlass: defLiquid,
+        liquidRefraction: 68
       });
       syncModeButtons(defMode);
+      if (liquidToggle) liquidToggle.checked = defLiquid;
+      if (refractSlider) refractSlider.value = 68;
+      if (refractVal) refractVal.textContent = '68%';
       if (bootToggle) bootToggle.checked = true;
       if (sketchToggle) sketchToggle.checked = true;
       if (greetingToggle) greetingToggle.checked = true;
@@ -864,15 +910,15 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
       renderPresetsSection();
       container.querySelectorAll('.agy-bubble-card').forEach(b => {
         const isSel = b.dataset.name === DEFAULT_THEME_KEY;
-        b.style.border = isSel ? '1.5px solid #f4f4f5' : '1px solid rgba(255, 255, 255, 0.12)';
-        b.style.background = isSel ? 'rgba(42, 34, 30, 0.68)' : 'rgba(14, 12, 12, 0.78)';
+        b.style.border = isSel ? '1.5px solid rgba(255, 255, 255, 0.72)' : '1px solid rgba(255, 255, 255, 0.14)';
+        b.style.background = isSel ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.04)';
         const slot = b.querySelector('.agy-card-check-slot');
         if (slot) slot.innerHTML = isSel ? CHECK_SVG : '';
       });
       container.querySelectorAll('.agy-input-card').forEach(c => {
-        const isSel = c.dataset.style === 'sync';
-        c.style.border = isSel ? '1.5px solid #f4f4f5' : '1px solid rgba(255, 255, 255, 0.12)';
-        c.style.background = isSel ? 'rgba(42, 34, 30, 0.68)' : 'rgba(14, 12, 12, 0.78)';
+        const isSel = c.dataset.style === defInput;
+        c.style.border = isSel ? '1.5px solid rgba(255, 255, 255, 0.72)' : '1px solid rgba(255, 255, 255, 0.14)';
+        c.style.background = isSel ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.04)';
         const slot = c.querySelector('.agy-card-check-slot');
         if (slot) slot.innerHTML = isSel ? CHECK_SVG : '';
       });
@@ -1071,7 +1117,7 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
           ? 'right: 10px; bottom: 8px; width: 76px; height: 24px; background-position: center;'
           : 'right: 12px; bottom: 4px; width: 42px; height: 38px; background-position: bottom center;';
         return `
-          <div class="agy-preset-card" data-name="${escapeHtml(name)}" style="border-radius: 12px; border: ${isSelected ? '1.5px solid #f4f4f5' : '1px solid rgba(255, 255, 255, 0.12)'}; background: rgba(14, 12, 12, 0.82); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: border-color 0.15s ease;">
+          <div class="agy-preset-card" data-name="${escapeHtml(name)}" style="border-radius: 16px; border: ${isSelected ? '1.5px solid rgba(255, 255, 255, 0.72)' : '1px solid rgba(255, 255, 255, 0.14)'}; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: border-color 0.15s ease;">
             <div style="height: 68px; width: 100%; background-image: ${thumbBg}; background-size: cover; background-position: ${th.bgPosition || 'center'}; position: relative; display: flex; align-items: flex-end; padding: 8px 14px;">
               ${th.sticker ? `<div style="position: absolute; ${thumbOrnamentStyle} background-image: url('${th.sticker}'); background-size: contain; background-repeat: no-repeat; pointer-events: none;"></div>` : ''}
               <span style="font-size: 13.5px; font-weight: 600; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,0.7);">${escapeHtml(name)}</span>
@@ -1107,7 +1153,7 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
           `;
 
         return `
-          <div class="agy-saved-media-card" data-url="${escapeHtml(item.url)}" data-kind="${isVideoTab ? 'video' : 'image'}" style="border-radius: 12px; border: ${isSelected ? '1.5px solid #f4f4f5' : '1px solid rgba(255, 255, 255, 0.12)'}; background: rgba(14, 12, 12, 0.82); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: border-color 0.15s ease;">
+          <div class="agy-saved-media-card" data-url="${escapeHtml(item.url)}" data-kind="${isVideoTab ? 'video' : 'image'}" style="border-radius: 16px; border: ${isSelected ? '1.5px solid rgba(255, 255, 255, 0.72)' : '1px solid rgba(255, 255, 255, 0.14)'}; background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: border-color 0.15s ease;">
             <div style="height: 68px; width: 100%; position: relative; display: flex; align-items: flex-end; padding: 8px 14px; background: rgba(18, 20, 28, 0.9);">
               ${previewInner}
               ${deleteBtnHtml}
@@ -1133,19 +1179,30 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
       host.querySelectorAll('.agy-preset-card').forEach((card) => {
         card.addEventListener('click', () => {
           const name = card.dataset.name;
+          const th = THEMES[name] || {};
+          const nextLiquid = Boolean(th.liquidGlass);
+          const nextInput = nextLiquid ? 'liquid' : 'sync';
           if (isVideoTab) {
-            applyTheme({ themeName: name, bubbleName: name, customVideo: '', wpMode: 'video', wpEnabled: true });
+            applyTheme({ themeName: name, bubbleName: name, inputStyle: nextInput, liquidGlass: nextLiquid, customVideo: '', wpMode: 'video', wpEnabled: true });
           } else {
-            applyTheme({ themeName: name, bubbleName: name, customWp: '', wpMode: 'image', wpEnabled: true });
+            applyTheme({ themeName: name, bubbleName: name, inputStyle: nextInput, liquidGlass: nextLiquid, customWp: '', wpMode: 'image', wpEnabled: true });
           }
           if (wpToggle) wpToggle.checked = true;
+          if (liquidToggle) liquidToggle.checked = nextLiquid;
           if (uploadStatus) uploadStatus.textContent = '';
 
           container.querySelectorAll('.agy-bubble-card').forEach((b) => {
             const isSel = b.dataset.name === name;
-            b.style.border = isSel ? '1.5px solid #f4f4f5' : '1px solid rgba(255, 255, 255, 0.12)';
-            b.style.background = isSel ? 'rgba(42, 34, 30, 0.68)' : 'rgba(14, 12, 12, 0.78)';
+            b.style.border = isSel ? '1.5px solid rgba(255, 255, 255, 0.72)' : '1px solid rgba(255, 255, 255, 0.14)';
+            b.style.background = isSel ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.04)';
             const slot = b.querySelector('.agy-card-check-slot');
+            if (slot) slot.innerHTML = isSel ? CHECK_SVG : '';
+          });
+          container.querySelectorAll('.agy-input-card').forEach((c) => {
+            const isSel = c.dataset.style === nextInput;
+            c.style.border = isSel ? '1.5px solid rgba(255, 255, 255, 0.72)' : '1px solid rgba(255, 255, 255, 0.14)';
+            c.style.background = isSel ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.04)';
+            const slot = c.querySelector('.agy-card-check-slot');
             if (slot) slot.innerHTML = isSel ? CHECK_SVG : '';
           });
 
@@ -1235,8 +1292,8 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
 
         container.querySelectorAll('.agy-bubble-card').forEach(b => {
           const isSel = b.dataset.name === name;
-          b.style.border = isSel ? '1.5px solid #f4f4f5' : '1px solid rgba(255, 255, 255, 0.12)';
-          b.style.background = isSel ? 'rgba(42, 34, 30, 0.68)' : 'rgba(14, 12, 12, 0.78)';
+          b.style.border = isSel ? '1.5px solid rgba(255, 255, 255, 0.72)' : '1px solid rgba(255, 255, 255, 0.14)';
+          b.style.background = isSel ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.04)';
           const slot = b.querySelector('.agy-card-check-slot');
           if (slot) slot.innerHTML = isSel ? CHECK_SVG : '';
         });
@@ -1252,8 +1309,8 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
 
         container.querySelectorAll('.agy-input-card').forEach(c => {
           const isSel = c.dataset.style === styleKey;
-          c.style.border = isSel ? '1.5px solid #f4f4f5' : '1px solid rgba(255, 255, 255, 0.12)';
-          c.style.background = isSel ? 'rgba(42, 34, 30, 0.68)' : 'rgba(14, 12, 12, 0.78)';
+          c.style.border = isSel ? '1.5px solid rgba(255, 255, 255, 0.72)' : '1px solid rgba(255, 255, 255, 0.14)';
+          c.style.background = isSel ? 'rgba(255, 255, 255, 0.12)' : 'rgba(255, 255, 255, 0.04)';
           const slot = c.querySelector('.agy-card-check-slot');
           if (slot) slot.innerHTML = isSel ? CHECK_SVG : '';
         });

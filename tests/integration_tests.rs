@@ -106,6 +106,8 @@ fn cli_help_version_and_themes_list() {
     assert!(themes_out.status.success());
     let themes_text = String::from_utf8_lossy(&themes_out.stdout);
     for expected in [
+        "Liquid Glass Prism",
+        "Liquid Glass Live",
         "Gemini-chan Live",
         "Furina Live",
         "WLOP Cosmic",
@@ -173,7 +175,7 @@ fn cli_build_lazy_http_payload_and_syntax_check() {
         "Built payload must contain zero live backdrop-filter blur rules"
     );
 
-    for js_file in ["theme_payload.js", "studio.js", "boot.js", "reveal.js"] {
+    for js_file in ["theme_payload.js", "studio.js", "boot.js", "reveal.js", "liquid.js"] {
         let fp = tmp.path().join(js_file);
         assert!(fp.is_file(), "Missing emitted JS module: {js_file}");
         let node_check = Command::new("node")
