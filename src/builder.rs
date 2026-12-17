@@ -343,7 +343,17 @@ mod tests {
                 "Neon Rain ASCII",
                 "Koi Pond ASCII",
                 "Sakura Dusk ASCII",
-                "Star Voyage ASCII"
+                "Star Voyage ASCII",
+                "Night Sea",
+                "Sunset Cloud",
+                "Moonlit ASCII",
+                "Clawd ASCII",
+                "Cloud Drift ASCII",
+                "Honu Lagoon ASCII",
+                "Jellyfish ASCII",
+                "Lantern Night ASCII",
+                "Fireflies ASCII",
+                "Snow Cabin ASCII"
             ]
         );
         assert!(
@@ -382,7 +392,7 @@ mod tests {
         assert!(compiled.contains("assets/voice/tawa_voice1.mp3"));
 
         let summaries = list_themes(&paths.themes_json).unwrap();
-        assert_eq!(summaries.len(), 13);
+        assert_eq!(summaries.len(), 23);
     }
 
     #[test]

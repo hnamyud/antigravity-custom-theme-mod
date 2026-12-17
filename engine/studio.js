@@ -163,6 +163,56 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
       config: { themeName: 'Star Voyage ASCII', bubbleName: 'Star Voyage ASCII', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 50, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
     },
     {
+      id: 'ascii-moonlit', cat: 'ascii', name: 'Moonlit ASCII', badge: 'ASCII Live',
+      desc: 'Trăng khuyết · Mây trôi & sao băng',
+      config: { themeName: 'Moonlit ASCII', bubbleName: 'Moonlit ASCII', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 50, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'ascii-clawd', cat: 'ascii', name: 'Clawd ASCII', badge: 'ASCII Live',
+      desc: 'Tia lửa xoay · Than hồng & Clawd tuần tra',
+      config: { themeName: 'Clawd ASCII', bubbleName: 'Clawd ASCII', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 50, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'ascii-cloud-drift', cat: 'ascii', name: 'Cloud Drift ASCII', badge: 'ASCII Light',
+      desc: 'Bầu trời xanh · Mây trắng & chim lượn',
+      config: { themeName: 'Cloud Drift ASCII', bubbleName: 'Cloud Drift ASCII', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 22, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'ascii-honu-lagoon', cat: 'ascii', name: 'Honu Lagoon ASCII', badge: 'ASCII Live',
+      desc: 'Đầm san hô · Rùa biển bơi & tia sáng',
+      config: { themeName: 'Honu Lagoon ASCII', bubbleName: 'Honu Lagoon ASCII', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 48, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'ascii-jellyfish', cat: 'ascii', name: 'Jellyfish ASCII', badge: 'ASCII Live',
+      desc: 'Đại dương sâu · Sứa phát sáng bồng bềnh',
+      config: { themeName: 'Jellyfish ASCII', bubbleName: 'Jellyfish ASCII', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 50, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'ascii-lantern-night', cat: 'ascii', name: 'Lantern Night ASCII', badge: 'ASCII Live',
+      desc: 'Đêm hoa đăng · Đèn lồng trôi sông phản chiếu',
+      config: { themeName: 'Lantern Night ASCII', bubbleName: 'Lantern Night ASCII', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 50, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'ascii-fireflies', cat: 'ascii', name: 'Fireflies ASCII', badge: 'ASCII Live',
+      desc: 'Đom đóm lập lòe · Đồng cỏ đêm đung đưa',
+      config: { themeName: 'Fireflies ASCII', bubbleName: 'Fireflies ASCII', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 50, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'ascii-snow-cabin', cat: 'ascii', name: 'Snow Cabin ASCII', badge: 'ASCII Live',
+      desc: 'Nhà gỗ ấm áp · Khói bếp & tuyết rơi đêm',
+      config: { themeName: 'Snow Cabin ASCII', bubbleName: 'Snow Cabin ASCII', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 50, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'atmo-night-sea', cat: 'atmo', name: 'Night Sea', badge: 'Ocean Wave',
+      desc: 'Biển đêm đầy sao · Sóng xanh cuộn êm đềm',
+      config: { themeName: 'Night Sea', bubbleName: 'Night Sea', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 50, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'atmo-sunset-cloud', cat: 'atmo', name: 'Sunset Cloud', badge: 'Dusk Glow',
+      desc: 'Hoàng hôn tím · Ánh san hô & mây trôi chậm',
+      config: { themeName: 'Sunset Cloud', bubbleName: 'Sunset Cloud', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 50, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
       id: 'atmo-terminal', cat: 'atmo', name: 'Terminal CRT', badge: 'CRT Glow',
       desc: 'Scanline CRT · Chữ xanh phosphor & >',
       config: { themeName: 'Terminal CRT', bubbleName: 'Terminal CRT', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 55, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }

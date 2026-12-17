@@ -119,6 +119,16 @@ fn cli_help_version_and_themes_list() {
         "Koi Pond ASCII",
         "Sakura Dusk ASCII",
         "Star Voyage ASCII",
+        "Night Sea",
+        "Sunset Cloud",
+        "Moonlit ASCII",
+        "Clawd ASCII",
+        "Cloud Drift ASCII",
+        "Honu Lagoon ASCII",
+        "Jellyfish ASCII",
+        "Lantern Night ASCII",
+        "Fireflies ASCII",
+        "Snow Cabin ASCII",
     ] {
         assert!(
             themes_text.contains(expected),

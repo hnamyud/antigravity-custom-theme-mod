@@ -4,7 +4,7 @@ Trình tùy biến giao diện nền động, màn hình khởi động và hi�
 
 ![Minh họa giao diện Antigravity Custom Theme](docs/demo.webp)
 
-> Mã nguồn này được phát triển và mở rộng dựa trên dự án mã nguồn mở [antigravity-custom-theme-skill](https://github.com/giakiet22102006/antigravity-custom-theme-skill) (giấy phép MIT). Các cảnh nền ASCII động (`Neon Rain`, `Koi Pond`, `Sakura Dusk`, `Star Voyage`) và bộ theme không gian (`Terminal CRT`, `Sakura Blossom`, `Old Paper`) lấy cảm hứng từ [claude-desktop-themes](https://github.com/0toshigami/claude-desktop-themes) (giấy phép MIT).
+> Mã nguồn này được phát triển và mở rộng dựa trên dự án mã nguồn mở [antigravity-custom-theme-skill](https://github.com/giakiet22102006/antigravity-custom-theme-skill) (giấy phép MIT). Toàn bộ 12 cảnh nền ASCII động (`Moonlit`, `Clawd`, `Cloud Drift`, `Honu Lagoon`, `Koi Pond`, `Jellyfish`, `Lantern Night`, `Fireflies`, `Neon Rain`, `Sakura Dusk`, `Snow Cabin`, `Star Voyage`) và 5 bộ theme không gian (`Terminal CRT`, `Sakura Blossom`, `Old Paper`, `Night Sea`, `Sunset Cloud`) lấy cảm hứng từ [claude-desktop-themes](https://github.com/0toshigami/claude-desktop-themes) (giấy phép MIT).
 
 ---
 
