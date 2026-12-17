@@ -499,7 +499,7 @@
       css += '}';
     }
     if (ms.holeClip) {
-      css += `body[data-has-browser-hole="true"] .agy-shell[data-agy-hole-active="1"]::after,body[data-has-browser-hole="true"] .agy-shell[data-agy-hole-active="1"] > #agy-live-bg-layer{clip-path:${ms.holeClip}!important;}`;
+      css += `body[data-has-browser-hole="true"] .agy-shell[data-agy-hole-active="1"]::after,body[data-has-browser-hole="true"] .agy-shell[data-agy-hole-active="1"]>:is(#agy-live-bg-layer,#agy-ascii-canvas,#agy-liquid-gl-canvas){clip-path:${ms.holeClip}!important;}`;
     }
     if (css === window.__AGY_LAST_METRICS_CSS__) return;
     window.__AGY_LAST_METRICS_CSS__ = css;
@@ -1104,7 +1104,7 @@
     } else {
       syncPrebakedGlass(null);
     }
-    if (useUnifiedGlass && typeof hookShellMetrics === 'function') {
+    if ((useUnifiedGlass || mainTheme.skin) && typeof hookShellMetrics === 'function') {
       hookShellMetrics(true);
     }
     syncVideoAndRevealLayer(st, mainTheme, wpUrl, wpVideoUrl, isVideoMode, overlayRgb, overlayAlpha, bgPosition, effectiveBlur);
@@ -1162,7 +1162,7 @@
       #agy-custom-theme-sidebar-btn svg{color:${mainTheme.primary}!important;}
       ${sh}>#agy-live-bg-layer,#agy-live-bg-layer{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:0!important;pointer-events:none!important;overflow:hidden!important;margin:0!important;padding:0!important;}
       #agy-live-bg-layer.agy-bg-hidden{display:none!important;}
-      body[data-has-browser-hole="true"] ${sh}[data-agy-hole-active="1"]>#agy-live-bg-layer,body[data-has-browser-hole="true"] ${sh}[data-agy-hole-active="1"]>#agy-liquid-gl-canvas{clip-path:var(--agy-hole-clip,none)!important;}
+      body[data-has-browser-hole="true"] ${sh}[data-agy-hole-active="1"]>:is(#agy-live-bg-layer,#agy-liquid-gl-canvas,#agy-ascii-canvas){clip-path:var(--agy-hole-clip,none)!important;}
       ${(st.wpEnabled && (st.liquidGlass || st.inputStyle === 'liquid')) ? `
       ${lg}::before{opacity:0!important;}
       ${lp} .surface-composer{border-radius:22px!important;padding:1px!important;background:linear-gradient(135deg,${w}.2),${w}.05) 50%,rgba(186,230,253,.14))!important;box-shadow:0 14px 36px ${bk}.48),inset 0 1px 0 ${w}.18)!important;transition:transform .35s cubic-bezier(.22,1.4,.36,1),box-shadow .35s ease!important;}
