@@ -21,7 +21,7 @@ const ASSET_KEYS: &[&str] = &[
 const PLACEHOLDER: &str = "/*__THEMES_PLACEHOLDER__*/{}";
 const BOOT_ASSETS_PLACEHOLDER: &str = "/*__BOOT_ASSETS_PLACEHOLDER__*/{}";
 const BUILD_VER_PLACEHOLDER: &str = r#"/*__BUILD_VER_PLACEHOLDER__*/"dev""#;
-const LAZY_MODULES: &[&str] = &["studio.js", "boot.js", "reveal.js", "liquid.js"];
+const LAZY_MODULES: &[&str] = &["studio.js", "boot.js", "reveal.js", "liquid.js", "skins.js"];
 
 /// Strips indentation, blank lines, and pure `//` comment lines to cut parse/payload size safely.
 pub fn compact_js(src: &str) -> String {
@@ -336,7 +336,14 @@ mod tests {
                 "Gemini-chan Live",
                 "Furina Live",
                 "WLOP Cosmic",
-                "Midnight Obsidian"
+                "Midnight Obsidian",
+                "Terminal CRT",
+                "Sakura Blossom",
+                "Old Paper",
+                "Neon Rain ASCII",
+                "Koi Pond ASCII",
+                "Sakura Dusk ASCII",
+                "Star Voyage ASCII"
             ]
         );
         assert!(
@@ -346,7 +353,7 @@ mod tests {
         );
 
         let compiled = fs::read_to_string(&tmp_out).unwrap();
-        for js_file in ["theme_payload.js", "studio.js", "boot.js", "reveal.js", "liquid.js"] {
+        for js_file in ["theme_payload.js", "studio.js", "boot.js", "reveal.js", "liquid.js", "skins.js"] {
             let fp = tmp_dir.join(js_file);
             assert!(fp.is_file(), "Missing emitted JS module: {}", fp.display());
             let node_status = std::process::Command::new("node")
@@ -375,7 +382,7 @@ mod tests {
         assert!(compiled.contains("assets/voice/tawa_voice1.mp3"));
 
         let summaries = list_themes(&paths.themes_json).unwrap();
-        assert_eq!(summaries.len(), 6);
+        assert_eq!(summaries.len(), 13);
     }
 
     #[test]

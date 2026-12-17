@@ -36,13 +36,7 @@
     "pillBg": "rgba(10, 16, 28, 0.52)",
     "pillHoverBg": "rgba(18, 28, 48, 0.68)",
     "pillBorder": "rgba(255, 255, 255, 0.14)",
-    "wallpaper": "",
-    "isOrnament": false,
-    "sticker": "",
-    "stickerW": 0,
-    "stickerH": 0,
-    "stickerTop": 0,
-    "stickerRight": 0
+    "wallpaper": ""
   },
   "Liquid Glass Live": {
     "concept": "Live Video WebGL2 Refraction • Specular Crystal Glass",
@@ -81,13 +75,7 @@
     "pillBorder": "rgba(255, 255, 255, 0.14)",
     "wallpaper": "assets/wallpapergeminichan-poster.webp",
     "wallpaperVideo": "assets/wallpapergeminichan.mp4",
-    "mediaType": "video",
-    "isOrnament": false,
-    "sticker": "",
-    "stickerW": 0,
-    "stickerH": 0,
-    "stickerTop": 0,
-    "stickerRight": 0
+    "mediaType": "video"
   },
   "Gemini-chan Live": {
     "concept": "Gemini-chan Snowy Violet MP4 • Starfield Boot & Tawa Voice",
@@ -122,13 +110,7 @@
     "cardSelectedBg": "rgba(38, 24, 62, 0.74)",
     "wallpaper": "assets/wallpapergeminichan-poster.webp",
     "wallpaperVideo": "assets/wallpapergeminichan.mp4",
-    "mediaType": "video",
-    "isOrnament": false,
-    "sticker": "",
-    "stickerW": 0,
-    "stickerH": 0,
-    "stickerTop": 0,
-    "stickerRight": 0
+    "mediaType": "video"
   },
   "Furina Live": {
     "concept": "Furina Animated MP4 • Starfield Boot & Arisu-Tawa Voice",
@@ -163,13 +145,7 @@
     "cardSelectedBg": "rgba(22, 34, 56, 0.74)",
     "wallpaper": "assets/furina-poster.webp",
     "wallpaperVideo": "assets/furina-bg.mp4",
-    "mediaType": "video",
-    "isOrnament": false,
-    "sticker": "",
-    "stickerW": 0,
-    "stickerH": 0,
-    "stickerTop": 0,
-    "stickerRight": 0
+    "mediaType": "video"
   },
   "WLOP Cosmic": {
     "concept": "Cosmic Violin & Starlight • High-Contrast Glass",
@@ -240,12 +216,100 @@
     "modalHeaderBg": "rgba(17, 23, 38, 0.90)",
     "cardBg": "rgba(15, 20, 34, 0.82)",
     "cardSelectedBg": "rgba(38, 32, 68, 0.72)",
-    "wallpaper": "",
-    "isOrnament": false,
-    "sticker": "",
-    "stickerW": 0,
-    "stickerH": 0,
-    "stickerTop": 0,
-    "stickerRight": 0
+    "wallpaper": ""
+  },
+  "Terminal CRT": {
+    "concept": "CRT Phosphor Scanlines • Retro Hacker Glow",
+    "skin": "terminal",
+    "primary": "#39e87a",
+    "secondary": "#22c55e",
+    "glow": "rgba(57,232,122,0.26)",
+    "bg": "linear-gradient(155deg,rgba(6,16,10,0.88),rgba(4,10,6,0.94))",
+    "frameBg": "linear-gradient(135deg,rgba(57,232,122,0.72),rgba(16,185,129,0.45))",
+    "textColor": "#d1fae5",
+    "borderColor": "rgba(57,232,122,0.36)",
+    "pureBg": "radial-gradient(circle at 50% 40%,rgba(57,232,122,0.14) 0%,transparent 62%),linear-gradient(160deg,#060d08 0%,#030704 100%)"
+  },
+  "Sakura Blossom": {
+    "concept": "Warm Rose Pastel • Drifting SVG Petals",
+    "skin": "sakura",
+    "isLight": true,
+    "primary": "#e0567f",
+    "secondary": "#f472b6",
+    "glow": "rgba(224,86,127,0.24)",
+    "bg": "linear-gradient(155deg,rgba(255,248,250,0.90),rgba(253,232,239,0.94))",
+    "frameBg": "linear-gradient(135deg,rgba(244,166,189,0.78),rgba(224,86,127,0.50))",
+    "textColor": "#3d1c2e",
+    "uiTextColor": "#3d1c2e",
+    "uiMutedColor": "#7a4458",
+    "borderColor": "rgba(224,86,127,0.28)",
+    "pureBg": "radial-gradient(ellipse 75% 60% at 80% 18%,rgba(251,207,232,0.72) 0%,transparent 62%),radial-gradient(ellipse 60% 55% at 18% 82%,rgba(253,186,208,0.52) 0%,transparent 60%),linear-gradient(160deg,#fff8fa 0%,#fde8ef 100%)"
+  },
+  "Old Paper": {
+    "concept": "Warm Parchment & Sepia • Eye-Comfort Reading",
+    "skin": "old-paper",
+    "isLight": true,
+    "primary": "#9c6644",
+    "secondary": "#b08968",
+    "glow": "rgba(156,102,68,0.20)",
+    "bg": "linear-gradient(155deg,rgba(247,240,227,0.92),rgba(235,224,205,0.95))",
+    "frameBg": "linear-gradient(135deg,rgba(176,137,104,0.72),rgba(127,85,57,0.45))",
+    "textColor": "#2e2318",
+    "uiTextColor": "#2e2318",
+    "uiMutedColor": "#6b5642",
+    "borderColor": "rgba(127,85,57,0.26)",
+    "pureBg": "radial-gradient(ellipse 75% 65% at 78% 20%,rgba(221,184,146,0.34) 0%,transparent 62%),radial-gradient(ellipse 65% 55% at 15% 85%,rgba(176,137,104,0.22) 0%,transparent 58%),linear-gradient(160deg,#f5efe2 0%,#eadfcd 100%)"
+  },
+  "Neon Rain ASCII": {
+    "concept": "Live ASCII Skyline · Cyberpunk Neon Reflections",
+    "skin": "ascii",
+    "asciiScene": "neon-rain",
+    "primary": "#4fe3ff",
+    "secondary": "#ff5fa2",
+    "glow": "rgba(79,227,255,0.28)",
+    "bg": "linear-gradient(155deg,rgba(12,18,42,0.84),rgba(7,10,24,0.90))",
+    "frameBg": "linear-gradient(135deg,rgba(79,227,255,0.65),rgba(255,95,162,0.55))",
+    "textColor": "#f0f9ff",
+    "borderColor": "rgba(79,227,255,0.34)",
+    "pureBg": "radial-gradient(ellipse 70% 50% at 50% 85%,rgba(255,95,162,0.20) 0%,transparent 65%),radial-gradient(ellipse 60% 50% at 25% 25%,rgba(79,227,255,0.18) 0%,transparent 60%),linear-gradient(180deg,#090d1e 0%,#101733 100%)"
+  },
+  "Koi Pond ASCII": {
+    "concept": "Live ASCII Water · Swimming Koi & Ripples",
+    "skin": "ascii",
+    "asciiScene": "koi-pond",
+    "primary": "#2dd4bf",
+    "secondary": "#fb923c",
+    "glow": "rgba(45,212,191,0.26)",
+    "bg": "linear-gradient(155deg,rgba(6,26,32,0.84),rgba(4,16,20,0.90))",
+    "frameBg": "linear-gradient(135deg,rgba(45,212,191,0.64),rgba(251,146,60,0.48))",
+    "textColor": "#ecfeff",
+    "borderColor": "rgba(45,212,191,0.32)",
+    "pureBg": "radial-gradient(ellipse 65% 55% at 35% 40%,rgba(45,212,191,0.22) 0%,transparent 60%),radial-gradient(ellipse 50% 45% at 75% 70%,rgba(251,146,60,0.18) 0%,transparent 55%),linear-gradient(180deg,#05161b 0%,#071e24 100%)"
+  },
+  "Sakura Dusk ASCII": {
+    "concept": "Live ASCII Twilight · Drifting Blossoms",
+    "skin": "ascii",
+    "asciiScene": "sakura-dusk",
+    "primary": "#f472b6",
+    "secondary": "#c084fc",
+    "glow": "rgba(244,114,182,0.26)",
+    "bg": "linear-gradient(155deg,rgba(24,14,38,0.84),rgba(14,8,24,0.90))",
+    "frameBg": "linear-gradient(135deg,rgba(244,114,182,0.68),rgba(192,132,252,0.48))",
+    "textColor": "#fdf2f8",
+    "borderColor": "rgba(244,114,182,0.32)",
+    "pureBg": "radial-gradient(ellipse 75% 55% at 72% 24%,rgba(244,114,182,0.24) 0%,transparent 60%),radial-gradient(ellipse 65% 50% at 25% 78%,rgba(192,132,252,0.20) 0%,transparent 60%),linear-gradient(180deg,#120b1e 0%,#1e122d 100%)"
+  },
+  "Star Voyage ASCII": {
+    "concept": "Live ASCII Warp · Deep Space Parallax",
+    "skin": "ascii",
+    "asciiScene": "star-voyage",
+    "primary": "#7dd3fc",
+    "secondary": "#a78bfa",
+    "glow": "rgba(125,211,252,0.26)",
+    "bg": "linear-gradient(155deg,rgba(10,16,36,0.84),rgba(5,8,20,0.90))",
+    "frameBg": "linear-gradient(135deg,rgba(125,211,252,0.64),rgba(167,139,250,0.48))",
+    "textColor": "#f0f9ff",
+    "borderColor": "rgba(125,211,252,0.32)",
+    "pureBg": "radial-gradient(ellipse 60% 60% at 50% 50%,rgba(125,211,252,0.18) 0%,transparent 62%),radial-gradient(ellipse 50% 45% at 75% 25%,rgba(167,139,250,0.18) 0%,transparent 58%),linear-gradient(180deg,#050814 0%,#0a1026 100%)"
   }
 }

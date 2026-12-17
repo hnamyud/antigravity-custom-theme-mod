@@ -128,47 +128,78 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
 
   const UI_STYLE_PACKS = [
     {
-      id: 'liquid-wlop',
-      name: 'Liquid Glass (WLOP)',
-      badge: '3D Glass',
+      id: 'liquid-wlop', cat: 'glass', name: 'Liquid Glass (WLOP)', badge: '3D Glass',
       desc: 'WLOP Cosmic · Kính lồi 3D WebGL2',
       config: { themeName: 'WLOP Cosmic', bubbleName: 'Liquid Glass Prism', inputStyle: 'liquid', liquidGlass: true, liquidRefraction: 68, dimming: 48, glassBlur: 6, wpMode: 'image', customWp: '', wpEnabled: true }
     },
     {
-      id: 'liquid-prism',
-      name: 'Liquid Glass Prism',
-      badge: '3D Prism',
+      id: 'liquid-prism', cat: 'glass', name: 'Liquid Glass Prism', badge: '3D Prism',
       desc: 'Lưới quang phổ · Kính pha lê 3D',
       config: { themeName: 'Liquid Glass Prism', bubbleName: 'Liquid Glass Prism', inputStyle: 'liquid', liquidGlass: true, liquidRefraction: 72, dimming: 42, glassBlur: 8, wpMode: 'image', customWp: '', wpEnabled: true }
     },
     {
-      id: 'liquid-live',
-      name: 'Liquid Glass Live',
-      badge: '3D Video',
+      id: 'liquid-live', cat: 'glass', name: 'Liquid Glass Live', badge: '3D Video',
       desc: 'Video động · Khúc xạ WebGL2 3D',
       config: { themeName: 'Liquid Glass Live', bubbleName: 'Liquid Glass Live', inputStyle: 'liquid', liquidGlass: true, liquidRefraction: 64, dimming: 44, glassBlur: 5, wpMode: 'video', customVideo: '', wpEnabled: true }
     },
     {
-      id: 'tawa-classic',
-      name: 'Tawa Classic Live',
-      badge: 'Anime Live',
+      id: 'ascii-neon-rain', cat: 'ascii', name: 'Neon Rain ASCII', badge: 'ASCII Live',
+      desc: 'Mưa phố Cyberpunk · Phản chiếu đèn neon',
+      config: { themeName: 'Neon Rain ASCII', bubbleName: 'Neon Rain ASCII', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 50, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'ascii-koi-pond', cat: 'ascii', name: 'Koi Pond ASCII', badge: 'ASCII Live',
+      desc: 'Cá Koi bơi · Gợn sóng & lá sen',
+      config: { themeName: 'Koi Pond ASCII', bubbleName: 'Koi Pond ASCII', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 50, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'ascii-sakura-dusk', cat: 'ascii', name: 'Sakura Dusk ASCII', badge: 'ASCII Live',
+      desc: 'Hoàng hôn tím · Cánh hoa bay ASCII',
+      config: { themeName: 'Sakura Dusk ASCII', bubbleName: 'Sakura Dusk ASCII', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 50, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'ascii-star-voyage', cat: 'ascii', name: 'Star Voyage ASCII', badge: 'ASCII Live',
+      desc: 'Du hành vũ trụ · Sao lao đa lớp',
+      config: { themeName: 'Star Voyage ASCII', bubbleName: 'Star Voyage ASCII', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 50, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'atmo-terminal', cat: 'atmo', name: 'Terminal CRT', badge: 'CRT Glow',
+      desc: 'Scanline CRT · Chữ xanh phosphor & >',
+      config: { themeName: 'Terminal CRT', bubbleName: 'Terminal CRT', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 55, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'atmo-sakura', cat: 'atmo', name: 'Sakura Blossom', badge: 'Light Pastel',
+      desc: 'Nền hồng sáng · Cánh hoa rơi nhẹ',
+      config: { themeName: 'Sakura Blossom', bubbleName: 'Sakura Blossom', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 25, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'atmo-old-paper', cat: 'atmo', name: 'Old Paper', badge: 'Paper Light',
+      desc: 'Giấy cổ sepia · Dịu mắt ban ngày',
+      config: { themeName: 'Old Paper', bubbleName: 'Old Paper', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 25, glassBlur: 0, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'tawa-classic', cat: 'classic', name: 'Tawa Classic Live', badge: 'Anime Live',
       desc: 'Gemini-chan Video · Sticker gốc',
       config: { themeName: 'Gemini-chan Live', bubbleName: 'Gemini-chan Live', inputStyle: 'sync', liquidGlass: false, liquidRefraction: 0, dimming: 48, glassBlur: 4, wpMode: 'video', customVideo: '', wpEnabled: true }
     },
     {
-      id: 'furina-hydro',
-      name: 'Furina Hydro Live',
-      badge: 'Hydro Glass',
+      id: 'furina-hydro', cat: 'classic', name: 'Furina Hydro Live', badge: 'Hydro Glass',
       desc: 'Furina Video · Kính phẳng thanh lịch',
       config: { themeName: 'Furina Live', bubbleName: 'Furina Live', inputStyle: 'glass', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 5, wpMode: 'video', customVideo: '', wpEnabled: true }
     },
     {
-      id: 'midnight-minimal',
-      name: 'Midnight Minimal',
-      badge: 'Minimal',
+      id: 'midnight-minimal', cat: 'classic', name: 'Midnight Minimal', badge: 'Minimal',
       desc: 'Obsidian tối giản · Tắt sticker/3D',
       config: { themeName: 'Midnight Obsidian', bubbleName: 'Midnight Obsidian', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 55, glassBlur: 4, wpMode: 'image', customWp: '', wpEnabled: true }
     }
+  ];
+
+  const PACK_TABS = [
+    { id: 'all', label: 'Tất cả' },
+    { id: 'glass', label: 'Liquid Glass' },
+    { id: 'ascii', label: 'ASCII Live' },
+    { id: 'atmo', label: 'Atmosphere' },
+    { id: 'classic', label: 'Classic' }
   ];
 
   function isStylePackActive(pack, st) {
@@ -179,7 +210,7 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
     return c.wpMode === 'video' ? !st.customVideo : !st.customWp;
   }
 
-  function renderThemePanels(container, appliedPackName) {
+  function renderThemePanels(container, appliedPackName, activeCat = 'all') {
     const st = getState();
     const prevScrollEl = container.querySelector('#agy-theme-scroll-container');
     const prevScrollTop = prevScrollEl ? prevScrollEl.scrollTop : 0;
@@ -187,6 +218,7 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
     const effUserAv = st.userAvatar === 'none' ? '' : (st.userAvatar || mainTheme.userAvatar || '');
     const effAgentAv = st.agentAvatar === 'none' ? '' : (st.agentAvatar || mainTheme.agentAvatar || '');
     const availablePacks = UI_STYLE_PACKS.filter((p) => Boolean(THEMES[p.config.themeName]));
+    const visiblePacks = activeCat === 'all' ? availablePacks : availablePacks.filter((p) => p.cat === activeCat);
 
     container.innerHTML = `
       <div id="agy-theme-scroll-container" style="padding: 24px 32px 48px 32px; max-width: 860px; margin: 0 auto; overflow-y: auto; height: 100%; color: #f4f4f5;">
@@ -194,12 +226,19 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
           <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
             <div>
               <div style="font-size: 15px; font-weight: 600; color: #ffffff; margin-bottom: 2px;">UI Style Packs (Áp dụng trọn bộ)</div>
-              <div style="font-size: 12.5px; color: #a1a1aa;">Chọn 1 phong cách để áp dụng đồng bộ nền, bong bóng chat, khung nhập, hiệu ứng kính 3D và độ mờ trong 1 lần bấm.</div>
+              <div style="font-size: 12.5px; color: #a1a1aa;">Chọn 1 phong cách để áp dụng đồng bộ nền, bong bóng chat, khung nhập, hiệu ứng kính 3D/ASCII và màu chữ trong 1 lần bấm.</div>
             </div>
             <span id="agy-style-pack-status" style="font-size: 11.5px; color: #bae6fd; font-weight: 500;">${appliedPackName ? `✓ Đã áp dụng trọn bộ: ${escapeHtml(appliedPackName)}` : ''}</span>
           </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;">
+            ${PACK_TABS.map((tab) => {
+              const cnt = tab.id === 'all' ? availablePacks.length : availablePacks.filter((p) => p.cat === tab.id).length;
+              const isTab = tab.id === activeCat;
+              return `<button type="button" class="agy-pack-tab-btn" data-cat="${escapeHtml(tab.id)}" style="padding: 4px 11px; border-radius: 9999px; font-size: 11.5px; font-weight: ${isTab ? '600' : '500'}; cursor: pointer; border: 1px solid ${isTab ? 'rgba(186,230,253,0.65)' : 'rgba(255,255,255,0.16)'}; background: ${isTab ? 'rgba(186,230,253,0.18)' : 'rgba(255,255,255,0.05)'}; color: ${isTab ? '#ffffff' : '#cbd5e1'};">${escapeHtml(tab.label)} (${cnt})</button>`;
+            }).join('')}
+          </div>
           <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
-            ${availablePacks.map((pack) => {
+            ${visiblePacks.map((pack) => {
               const th = THEMES[pack.config.themeName] || {};
               const isSelected = isStylePackActive(pack, st);
               const wpThumb = resolveMediaUrl(th.wallpaper);
@@ -207,9 +246,9 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
                 ? `linear-gradient(180deg, rgba(6,10,20,0.12), rgba(7,11,20,0.86)), url('${sanitizeCssUrl(wpThumb)}')`
                 : (th.pureBg || th.bg || 'linear-gradient(135deg, #0f172a, #1e293b)');
               const is3D = Boolean(pack.config.liquidGlass);
-              const badgeColor = is3D ? '#e0f2fe' : '#e4e4e7';
-              const badgeBorder = is3D ? 'rgba(186,230,253,0.45)' : 'rgba(255,255,255,0.22)';
-              const badgeBg = is3D ? 'rgba(56,189,248,0.18)' : 'rgba(15,23,42,0.58)';
+              const badgeColor = is3D ? '#e0f2fe' : (pack.cat === 'ascii' ? '#a5f3fc' : '#f4f4f5');
+              const badgeBorder = is3D ? 'rgba(186,230,253,0.45)' : 'rgba(255,255,255,0.28)';
+              const badgeBg = is3D ? 'rgba(56,189,248,0.22)' : 'rgba(15,23,42,0.68)';
               return `
                 <div class="agy-style-pack-card" data-pack-id="${escapeHtml(pack.id)}" style="border-radius: 14px; border: ${isSelected ? '1.5px solid rgba(186, 230, 253, 0.78)' : '1px solid rgba(255, 255, 255, 0.14)'}; background: ${isSelected ? 'rgba(186, 230, 253, 0.11)' : 'rgba(255, 255, 255, 0.04)'}; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: border-color 0.15s ease, background-color 0.15s ease;">
                   <div style="height: 52px; width: 100%; background-image: ${thumbBg}; background-size: cover; background-position: ${th.bgPosition || 'center'}; position: relative; padding: 7px 10px; display: flex; justify-content: space-between; align-items: flex-start;">
@@ -1271,9 +1310,15 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
       host.querySelectorAll('.agy-preset-card').forEach((card) => {
         card.addEventListener('click', () => {
           const name = card.dataset.name;
+          const matchedPack = availablePacks.find((p) => p.config.themeName === name);
+          if (matchedPack) {
+            applyTheme({ ...matchedPack.config });
+            renderThemePanels(container, matchedPack.name, activeCat);
+            return;
+          }
           const th = THEMES[name] || {};
           const nextLiquid = Boolean(th.liquidGlass);
-          const nextInput = nextLiquid ? 'liquid' : 'sync';
+          const nextInput = th.skin ? 'minimal' : (nextLiquid ? 'liquid' : 'sync');
           if (isVideoTab) {
             applyTheme({ themeName: name, bubbleName: name, inputStyle: nextInput, liquidGlass: nextLiquid, customVideo: '', wpMode: 'video', wpEnabled: true });
           } else {
@@ -1394,12 +1439,18 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
       });
     });
 
+    container.querySelectorAll('.agy-pack-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        renderThemePanels(container, '', btn.dataset.cat || 'all');
+      });
+    });
+
     container.querySelectorAll('.agy-style-pack-card').forEach(card => {
       card.addEventListener('click', () => {
         const pack = availablePacks.find(p => p.id === card.dataset.packId);
         if (!pack) return;
         applyTheme({ ...pack.config });
-        renderThemePanels(container, pack.name);
+        renderThemePanels(container, pack.name, activeCat);
         const statusEl = container.querySelector('#agy-style-pack-status');
         if (statusEl) {
           setTimeout(() => {

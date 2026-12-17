@@ -1,5 +1,5 @@
 window.__AGY_LAZY_LIQUID__ = function(ctx) {
-  const MAX_RECTS = 14;
+  const MAX_RECTS = 16;
   const VS_SRC = `#version 300 es
 precision highp float;
 void main() {
@@ -22,8 +22,8 @@ uniform float u_blurPx;
 uniform float u_dpr;
 uniform float u_isLight;
 uniform int u_rectCount;
-uniform vec4 u_rects[14];
-uniform vec4 u_params[14];
+uniform vec4 u_rects[16];
+uniform vec4 u_params[16];
 out vec4 fragColor;
 
 float sdRoundedBox(vec2 p, vec2 b, float r) {
@@ -72,7 +72,7 @@ void main() {
   vec2 hitLp = vec2(0.0);
   vec2 hitHalf = vec2(1.0);
   float hitRad = 0.0;
-  for (int i = 0; i < 14; i++) {
+  for (int i = 0; i < 16; i++) {
     if (i >= u_rectCount) break;
     vec4 rc = u_rects[i];
     vec4 pr = u_params[i];
@@ -239,6 +239,7 @@ void main() {
   let uniforms = null;
   let ac = null;
   let ro = null;
+  let bodyMo = null;
   let rafId = 0;
   let dirty = true;
   let destroyed = false;
@@ -530,6 +531,29 @@ void main() {
     if (composer) {
       count = pushRect(count, composer.getBoundingClientRect(), shellRect, 22, 1.45, 0.24);
     }
+    const overviewPanel = shell.querySelector('.animate-overview-panel');
+    if (overviewPanel) {
+      const cs = getComputedStyle(overviewPanel);
+      if (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0) {
+        const r = overviewPanel.getBoundingClientRect();
+        if (r.width > 40 && r.height > 40) {
+          count = pushRect(count, r, shellRect, 20, 1.05, 0.90);
+        }
+      }
+    }
+    const overlays = document.querySelectorAll('.agy-overlay.surface-glass');
+    let ovAdded = 0;
+    for (let i = 0; i < overlays.length && ovAdded < 3; i++) {
+      const ov = overlays[i];
+      if (ov.closest('.settings-modal-container')) continue;
+      const cs = getComputedStyle(ov);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) <= 0) continue;
+      const r = ov.getBoundingClientRect();
+      if (r.width > 40 && r.height > 30) {
+        count = pushRect(count, r, shellRect, 16, 1.15, 0.85);
+        ovAdded++;
+      }
+    }
 
     let hoverMoving = false;
     for (let i = 0; i < count; i++) {
@@ -638,15 +662,26 @@ void main() {
       try { ro.disconnect(); } catch (e) {}
       ro = null;
     }
+    if (bodyMo) {
+      try { bodyMo.disconnect(); } catch (e) {}
+      bodyMo = null;
+    }
     ac = new AbortController();
     const sig = ac.signal;
-    shell.addEventListener('pointermove', (e) => {
+    const pulseDirty = () => {
+      dirty = true;
+      scheduleFrame();
+      setTimeout(() => { dirty = true; scheduleFrame(); }, 60);
+    };
+    document.addEventListener('pointermove', (e) => {
       const r = shell.getBoundingClientRect();
       spring.tx = e.clientX - r.left;
       spring.ty = e.clientY - r.top;
-      spring.inside = true;
+      spring.inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
       scheduleFrame();
     }, { passive: true, signal: sig });
+    document.addEventListener('pointerdown', pulseDirty, { passive: true, signal: sig });
+    document.addEventListener('keydown', pulseDirty, { passive: true, signal: sig });
     shell.addEventListener('pointerleave', () => {
       spring.inside = false;
       scheduleFrame();
@@ -671,6 +706,13 @@ void main() {
         scheduleFrame();
       });
       ro.observe(shell);
+    }
+    if (typeof MutationObserver !== 'undefined' && document.body) {
+      bodyMo = new MutationObserver(() => {
+        dirty = true;
+        scheduleFrame();
+      });
+      bodyMo.observe(document.body, { childList: true });
     }
   }
 
@@ -726,6 +768,10 @@ void main() {
       if (ro) {
         try { ro.disconnect(); } catch (e) {}
         ro = null;
+      }
+      if (bodyMo) {
+        try { bodyMo.disconnect(); } catch (e) {}
+        bodyMo = null;
       }
       if (currentShell) {
         delete currentShell.dataset.agyLiquidGl;

@@ -112,6 +112,13 @@ fn cli_help_version_and_themes_list() {
         "Furina Live",
         "WLOP Cosmic",
         "Midnight Obsidian",
+        "Terminal CRT",
+        "Sakura Blossom",
+        "Old Paper",
+        "Neon Rain ASCII",
+        "Koi Pond ASCII",
+        "Sakura Dusk ASCII",
+        "Star Voyage ASCII",
     ] {
         assert!(
             themes_text.contains(expected),
@@ -175,7 +182,7 @@ fn cli_build_lazy_http_payload_and_syntax_check() {
         "Built payload must contain zero live backdrop-filter blur rules"
     );
 
-    for js_file in ["theme_payload.js", "studio.js", "boot.js", "reveal.js", "liquid.js"] {
+    for js_file in ["theme_payload.js", "studio.js", "boot.js", "reveal.js", "liquid.js", "skins.js"] {
         let fp = tmp.path().join(js_file);
         assert!(fp.is_file(), "Missing emitted JS module: {js_file}");
         let node_check = Command::new("node")
