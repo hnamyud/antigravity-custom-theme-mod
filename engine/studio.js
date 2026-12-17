@@ -126,14 +126,106 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
     renderThemePanels(body);
   }
 
-  function renderThemePanels(container) {
+  const UI_STYLE_PACKS = [
+    {
+      id: 'liquid-wlop',
+      name: 'Liquid Glass (WLOP)',
+      badge: '3D Glass',
+      desc: 'WLOP Cosmic · Kính lồi 3D WebGL2',
+      config: { themeName: 'WLOP Cosmic', bubbleName: 'Liquid Glass Prism', inputStyle: 'liquid', liquidGlass: true, liquidRefraction: 68, dimming: 48, glassBlur: 6, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'liquid-prism',
+      name: 'Liquid Glass Prism',
+      badge: '3D Prism',
+      desc: 'Lưới quang phổ · Kính pha lê 3D',
+      config: { themeName: 'Liquid Glass Prism', bubbleName: 'Liquid Glass Prism', inputStyle: 'liquid', liquidGlass: true, liquidRefraction: 72, dimming: 42, glassBlur: 8, wpMode: 'image', customWp: '', wpEnabled: true }
+    },
+    {
+      id: 'liquid-live',
+      name: 'Liquid Glass Live',
+      badge: '3D Video',
+      desc: 'Video động · Khúc xạ WebGL2 3D',
+      config: { themeName: 'Liquid Glass Live', bubbleName: 'Liquid Glass Live', inputStyle: 'liquid', liquidGlass: true, liquidRefraction: 64, dimming: 44, glassBlur: 5, wpMode: 'video', customVideo: '', wpEnabled: true }
+    },
+    {
+      id: 'tawa-classic',
+      name: 'Tawa Classic Live',
+      badge: 'Anime Live',
+      desc: 'Gemini-chan Video · Sticker gốc',
+      config: { themeName: 'Gemini-chan Live', bubbleName: 'Gemini-chan Live', inputStyle: 'sync', liquidGlass: false, liquidRefraction: 0, dimming: 48, glassBlur: 4, wpMode: 'video', customVideo: '', wpEnabled: true }
+    },
+    {
+      id: 'furina-hydro',
+      name: 'Furina Hydro Live',
+      badge: 'Hydro Glass',
+      desc: 'Furina Video · Kính phẳng thanh lịch',
+      config: { themeName: 'Furina Live', bubbleName: 'Furina Live', inputStyle: 'glass', liquidGlass: false, liquidRefraction: 0, dimming: 45, glassBlur: 5, wpMode: 'video', customVideo: '', wpEnabled: true }
+    },
+    {
+      id: 'midnight-minimal',
+      name: 'Midnight Minimal',
+      badge: 'Minimal',
+      desc: 'Obsidian tối giản · Tắt sticker/3D',
+      config: { themeName: 'Midnight Obsidian', bubbleName: 'Midnight Obsidian', inputStyle: 'minimal', liquidGlass: false, liquidRefraction: 0, dimming: 55, glassBlur: 4, wpMode: 'image', customWp: '', wpEnabled: true }
+    }
+  ];
+
+  function isStylePackActive(pack, st) {
+    const c = pack.config;
+    if (!st.wpEnabled || st.themeName !== c.themeName || st.bubbleName !== c.bubbleName || st.inputStyle !== c.inputStyle || Boolean(st.liquidGlass) !== Boolean(c.liquidGlass) || st.wpMode !== c.wpMode) {
+      return false;
+    }
+    return c.wpMode === 'video' ? !st.customVideo : !st.customWp;
+  }
+
+  function renderThemePanels(container, appliedPackName) {
     const st = getState();
+    const prevScrollEl = container.querySelector('#agy-theme-scroll-container');
+    const prevScrollTop = prevScrollEl ? prevScrollEl.scrollTop : 0;
     const mainTheme = THEMES[st.themeName] || THEMES[DEFAULT_THEME_KEY];
     const effUserAv = st.userAvatar === 'none' ? '' : (st.userAvatar || mainTheme.userAvatar || '');
     const effAgentAv = st.agentAvatar === 'none' ? '' : (st.agentAvatar || mainTheme.agentAvatar || '');
+    const availablePacks = UI_STYLE_PACKS.filter((p) => Boolean(THEMES[p.config.themeName]));
 
     container.innerHTML = `
       <div id="agy-theme-scroll-container" style="padding: 24px 32px 48px 32px; max-width: 860px; margin: 0 auto; overflow-y: auto; height: 100%; color: #f4f4f5;">
+        <div style="margin-bottom: 18px;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+            <div>
+              <div style="font-size: 15px; font-weight: 600; color: #ffffff; margin-bottom: 2px;">UI Style Packs (Áp dụng trọn bộ)</div>
+              <div style="font-size: 12.5px; color: #a1a1aa;">Chọn 1 phong cách để áp dụng đồng bộ nền, bong bóng chat, khung nhập, hiệu ứng kính 3D và độ mờ trong 1 lần bấm.</div>
+            </div>
+            <span id="agy-style-pack-status" style="font-size: 11.5px; color: #bae6fd; font-weight: 500;">${appliedPackName ? `✓ Đã áp dụng trọn bộ: ${escapeHtml(appliedPackName)}` : ''}</span>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+            ${availablePacks.map((pack) => {
+              const th = THEMES[pack.config.themeName] || {};
+              const isSelected = isStylePackActive(pack, st);
+              const wpThumb = resolveMediaUrl(th.wallpaper);
+              const thumbBg = wpThumb
+                ? `linear-gradient(180deg, rgba(6,10,20,0.12), rgba(7,11,20,0.86)), url('${sanitizeCssUrl(wpThumb)}')`
+                : (th.pureBg || th.bg || 'linear-gradient(135deg, #0f172a, #1e293b)');
+              const is3D = Boolean(pack.config.liquidGlass);
+              const badgeColor = is3D ? '#e0f2fe' : '#e4e4e7';
+              const badgeBorder = is3D ? 'rgba(186,230,253,0.45)' : 'rgba(255,255,255,0.22)';
+              const badgeBg = is3D ? 'rgba(56,189,248,0.18)' : 'rgba(15,23,42,0.58)';
+              return `
+                <div class="agy-style-pack-card" data-pack-id="${escapeHtml(pack.id)}" style="border-radius: 14px; border: ${isSelected ? '1.5px solid rgba(186, 230, 253, 0.78)' : '1px solid rgba(255, 255, 255, 0.14)'}; background: ${isSelected ? 'rgba(186, 230, 253, 0.11)' : 'rgba(255, 255, 255, 0.04)'}; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; transition: border-color 0.15s ease, background-color 0.15s ease;">
+                  <div style="height: 52px; width: 100%; background-image: ${thumbBg}; background-size: cover; background-position: ${th.bgPosition || 'center'}; position: relative; padding: 7px 10px; display: flex; justify-content: space-between; align-items: flex-start;">
+                    <span style="font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 9999px; background: ${badgeBg}; border: 1px solid ${badgeBorder}; color: ${badgeColor};">${escapeHtml(pack.badge)}</span>
+                    <div class="agy-card-check-slot">${isSelected ? CHECK_SVG : ''}</div>
+                  </div>
+                  <div style="padding: 8px 10px 9px;">
+                    <div style="font-size: 12.5px; font-weight: 600; color: #f8fafc; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${escapeHtml(pack.name)}</div>
+                    <div style="font-size: 11px; color: #a1a1aa; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px;">${escapeHtml(pack.desc)}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
         <div style="border: 1px solid ${mainTheme.borderColor}; background: ${mainTheme.cardBg || 'rgba(255, 255, 255, 0.06)'}; border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16); padding: 16px 20px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px;">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
             <div>
@@ -1301,6 +1393,26 @@ window.__AGY_LAZY_STUDIO__ = function(ctx) {
         updateInputPreviews(name);
       });
     });
+
+    container.querySelectorAll('.agy-style-pack-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const pack = availablePacks.find(p => p.id === card.dataset.packId);
+        if (!pack) return;
+        applyTheme({ ...pack.config });
+        renderThemePanels(container, pack.name);
+        const statusEl = container.querySelector('#agy-style-pack-status');
+        if (statusEl) {
+          setTimeout(() => {
+            if (document.body.contains(statusEl)) statusEl.textContent = '';
+          }, 2500);
+        }
+      });
+    });
+
+    const nextScrollEl = container.querySelector('#agy-theme-scroll-container');
+    if (nextScrollEl && prevScrollTop > 0) {
+      nextScrollEl.scrollTop = prevScrollTop;
+    }
 
     container.querySelectorAll('.agy-input-card').forEach(card => {
       card.addEventListener('click', () => {
